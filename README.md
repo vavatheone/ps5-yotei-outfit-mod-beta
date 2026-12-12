@@ -109,6 +109,16 @@ curl -s ftp://<ps5-ip>:2121/data/yotei-outfit/manager-child.log -o manager-child
 
 The issue template (`.github/ISSUE_TEMPLATE/bug_report.md`) asks for exactly this.
 
+## Use of AI
+
+This project was built with help from AI coding assistants. They were used for:
+
+- reverse-engineering support: reading disassembly and memory dumps, and drafting the notes in `docs/research/`
+- writing and refactoring payload code (hooks, manager, equip/physics) and the Python outfit generators code.
+- build scripts, the manager web UI, and documentation, including this README
+
+Every change was reviewed by a person, then built and tested on a real PS5 running the game. AI output can still be wrong. If something looks off, check it against the logs and the research notes, and please open an issue.
+
 ## Contributing
 
 See `CONTRIBUTING.md`.
