@@ -1,0 +1,78 @@
+{
+  "source": "Questlog public dressing-room costume shader m_ in EU2OnQ9X.js",
+  "item_id": "40100101",
+  "material": "Armor_Aniso",
+  "tints": "default resource vectors (no user dye override)",
+  "basecolour_colourspace": "sRGB decoded to linear for dye mixing, then encoded to sRGB",
+  "mask_colourspace": "linear RGBA8, no sRGB transform",
+  "mix_order": "R, G, B, A; each mixes current result towards ORIGINAL base * channel tint",
+  "linear_default_tints": {
+    "R": [
+      0.3125,
+      0,
+      0
+    ],
+    "G": [
+      0.3125,
+      0,
+      0
+    ],
+    "B": [
+      0.3125,
+      0,
+      0
+    ],
+    "A": [
+      0.588542,
+      0.588542,
+      0.588542
+    ]
+  },
+  "mask_strength": {
+    "R": 1,
+    "G": 1,
+    "B": 1,
+    "A": 1
+  },
+  "mask_dye_slots": {
+    "R": 1,
+    "G": 2,
+    "B": 3,
+    "A": 4
+  },
+  "alpha_preserved": true,
+  "changed_rgb_pixels": 1048576,
+  "arm_channels": {
+    "R": "ambient occlusion",
+    "G": "roughness",
+    "B": "metalness"
+  },
+  "normal_conversion": "source RGB with green inverted to match viewer normalScale(1,-1)",
+  "limitations": [
+    "anisotropy and detail-normal overlays not reproduced",
+    "viewer lighting/tone mapping not baked",
+    "not a Yotei native GPU texture or material"
+  ],
+  "files": [
+    {
+      "file": "basecolor-source.png",
+      "bytes": 199061,
+      "sha256": "513216f10b0176aa1349da7819f939f898cabf154354d1c29f2f88faaa71e286"
+    },
+    {
+      "file": "basecolor.png",
+      "bytes": 200353,
+      "sha256": "790371e5136c80d2c7b0b72a57b360d32ba1f88940967fb936570e6ba0ff6b91"
+    },
+    {
+      "file": "occlusion-roughness-metallic.png",
+      "bytes": 614153,
+      "sha256": "6f935e66ee007d360416b996207cf8e3a483e85e81348d24d4f67d609538a73d"
+    },
+    {
+      "file": "normal-opengl.png",
+      "bytes": 600424,
+      "sha256": "82ba506b371e0346971f470ab18be08afa6d42225671b1c5d434ac5f14a8863d"
+    }
+  ]
+}

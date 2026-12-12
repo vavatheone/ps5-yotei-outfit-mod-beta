@@ -1,0 +1,617 @@
+{
+  "status": "address-free private SMesh staging; not attached to any actor or draw",
+  "payload_offset": 7340032,
+  "bytes": 3072,
+  "sha256": "1a38b151cd636ea33cf702caab8ed175b50a7c023054bb6ffd9741291fbd9e18",
+  "fnv64": "53b32489f72c6d8e",
+  "upload_sha256": "044bfa621bc8753a1fe61283a6b8128db34a5329d4287a6916102fa18aaa2585",
+  "source_identity": {
+    "pid": 104,
+    "start_sec": 1796653962,
+    "start_usec": 765212
+  },
+  "relocation_required": true,
+  "records": [
+    {
+      "lod": 0,
+      "binding_index": 4282,
+      "original_mesh": "0x807bbbc950",
+      "mesh_offset": 7340032,
+      "source_vertices": 6060,
+      "vertices": 1659,
+      "indices": 8793
+    },
+    {
+      "lod": 1,
+      "binding_index": 4283,
+      "original_mesh": "0x807bbbcb40",
+      "mesh_offset": 7340544,
+      "source_vertices": 3370,
+      "vertices": 1659,
+      "indices": 8793
+    },
+    {
+      "lod": 2,
+      "binding_index": 4284,
+      "original_mesh": "0x807bbbcd30",
+      "mesh_offset": 7341056,
+      "source_vertices": 1719,
+      "vertices": 1659,
+      "indices": 8793
+    },
+    {
+      "lod": 3,
+      "binding_index": 4285,
+      "original_mesh": "0x807bbbcf20",
+      "mesh_offset": 7341568,
+      "source_vertices": 943,
+      "vertices": 1659,
+      "indices": 8793
+    },
+    {
+      "lod": 4,
+      "binding_index": 4286,
+      "original_mesh": "0x807bbbd110",
+      "mesh_offset": 7342080,
+      "source_vertices": 728,
+      "vertices": 1659,
+      "indices": 8793
+    },
+    {
+      "lod": 5,
+      "binding_index": 4287,
+      "original_mesh": "0x807bbbd300",
+      "mesh_offset": 7342592,
+      "source_vertices": 472,
+      "vertices": 1659,
+      "indices": 8793
+    }
+  ],
+  "fixups": [
+    {
+      "offset": 16,
+      "target_offset": 6291456,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 88,
+      "target_offset": 57344,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 96,
+      "target_offset": 7340240,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 104,
+      "target_offset": 7340416,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 208,
+      "target_offset": 4096,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 384,
+      "target_offset": 4096,
+      "kind": "buffer48"
+    },
+    {
+      "offset": 232,
+      "target_offset": 4102,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 400,
+      "target_offset": 4102,
+      "kind": "buffer48"
+    },
+    {
+      "offset": 256,
+      "target_offset": 17408,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 416,
+      "target_offset": 17408,
+      "kind": "buffer48"
+    },
+    {
+      "offset": 280,
+      "target_offset": 17412,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 432,
+      "target_offset": 17412,
+      "kind": "buffer48"
+    },
+    {
+      "offset": 304,
+      "target_offset": 30720,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 448,
+      "target_offset": 30720,
+      "kind": "buffer48"
+    },
+    {
+      "offset": 328,
+      "target_offset": 37376,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 464,
+      "target_offset": 37376,
+      "kind": "buffer48"
+    },
+    {
+      "offset": 352,
+      "target_offset": 50688,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 480,
+      "target_offset": 50688,
+      "kind": "buffer48"
+    },
+    {
+      "offset": 528,
+      "target_offset": 6291456,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 600,
+      "target_offset": 57344,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 608,
+      "target_offset": 7340752,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 616,
+      "target_offset": 7340928,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 720,
+      "target_offset": 4096,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 896,
+      "target_offset": 4096,
+      "kind": "buffer48"
+    },
+    {
+      "offset": 744,
+      "target_offset": 4102,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 912,
+      "target_offset": 4102,
+      "kind": "buffer48"
+    },
+    {
+      "offset": 768,
+      "target_offset": 17408,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 928,
+      "target_offset": 17408,
+      "kind": "buffer48"
+    },
+    {
+      "offset": 792,
+      "target_offset": 17412,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 944,
+      "target_offset": 17412,
+      "kind": "buffer48"
+    },
+    {
+      "offset": 816,
+      "target_offset": 30720,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 960,
+      "target_offset": 30720,
+      "kind": "buffer48"
+    },
+    {
+      "offset": 840,
+      "target_offset": 37376,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 976,
+      "target_offset": 37376,
+      "kind": "buffer48"
+    },
+    {
+      "offset": 864,
+      "target_offset": 50688,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 992,
+      "target_offset": 50688,
+      "kind": "buffer48"
+    },
+    {
+      "offset": 1040,
+      "target_offset": 6291456,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 1112,
+      "target_offset": 57344,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 1120,
+      "target_offset": 7341264,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 1128,
+      "target_offset": 7341440,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 1232,
+      "target_offset": 4096,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 1408,
+      "target_offset": 4096,
+      "kind": "buffer48"
+    },
+    {
+      "offset": 1256,
+      "target_offset": 4102,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 1424,
+      "target_offset": 4102,
+      "kind": "buffer48"
+    },
+    {
+      "offset": 1280,
+      "target_offset": 17408,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 1440,
+      "target_offset": 17408,
+      "kind": "buffer48"
+    },
+    {
+      "offset": 1304,
+      "target_offset": 17412,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 1456,
+      "target_offset": 17412,
+      "kind": "buffer48"
+    },
+    {
+      "offset": 1328,
+      "target_offset": 30720,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 1472,
+      "target_offset": 30720,
+      "kind": "buffer48"
+    },
+    {
+      "offset": 1352,
+      "target_offset": 37376,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 1488,
+      "target_offset": 37376,
+      "kind": "buffer48"
+    },
+    {
+      "offset": 1376,
+      "target_offset": 50688,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 1504,
+      "target_offset": 50688,
+      "kind": "buffer48"
+    },
+    {
+      "offset": 1552,
+      "target_offset": 6291456,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 1624,
+      "target_offset": 57344,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 1632,
+      "target_offset": 7341776,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 1640,
+      "target_offset": 7341952,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 1744,
+      "target_offset": 4096,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 1920,
+      "target_offset": 4096,
+      "kind": "buffer48"
+    },
+    {
+      "offset": 1768,
+      "target_offset": 4102,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 1936,
+      "target_offset": 4102,
+      "kind": "buffer48"
+    },
+    {
+      "offset": 1792,
+      "target_offset": 17408,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 1952,
+      "target_offset": 17408,
+      "kind": "buffer48"
+    },
+    {
+      "offset": 1816,
+      "target_offset": 17412,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 1968,
+      "target_offset": 17412,
+      "kind": "buffer48"
+    },
+    {
+      "offset": 1840,
+      "target_offset": 30720,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 1984,
+      "target_offset": 30720,
+      "kind": "buffer48"
+    },
+    {
+      "offset": 1864,
+      "target_offset": 37376,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 2000,
+      "target_offset": 37376,
+      "kind": "buffer48"
+    },
+    {
+      "offset": 1888,
+      "target_offset": 50688,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 2016,
+      "target_offset": 50688,
+      "kind": "buffer48"
+    },
+    {
+      "offset": 2064,
+      "target_offset": 6291456,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 2136,
+      "target_offset": 57344,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 2144,
+      "target_offset": 7342288,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 2152,
+      "target_offset": 7342464,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 2256,
+      "target_offset": 4096,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 2432,
+      "target_offset": 4096,
+      "kind": "buffer48"
+    },
+    {
+      "offset": 2280,
+      "target_offset": 4102,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 2448,
+      "target_offset": 4102,
+      "kind": "buffer48"
+    },
+    {
+      "offset": 2304,
+      "target_offset": 17408,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 2464,
+      "target_offset": 17408,
+      "kind": "buffer48"
+    },
+    {
+      "offset": 2328,
+      "target_offset": 17412,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 2480,
+      "target_offset": 17412,
+      "kind": "buffer48"
+    },
+    {
+      "offset": 2352,
+      "target_offset": 30720,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 2496,
+      "target_offset": 30720,
+      "kind": "buffer48"
+    },
+    {
+      "offset": 2376,
+      "target_offset": 37376,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 2512,
+      "target_offset": 37376,
+      "kind": "buffer48"
+    },
+    {
+      "offset": 2400,
+      "target_offset": 50688,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 2528,
+      "target_offset": 50688,
+      "kind": "buffer48"
+    },
+    {
+      "offset": 2576,
+      "target_offset": 6291456,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 2648,
+      "target_offset": 57344,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 2656,
+      "target_offset": 7342800,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 2664,
+      "target_offset": 7342976,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 2768,
+      "target_offset": 4096,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 2944,
+      "target_offset": 4096,
+      "kind": "buffer48"
+    },
+    {
+      "offset": 2792,
+      "target_offset": 4102,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 2960,
+      "target_offset": 4102,
+      "kind": "buffer48"
+    },
+    {
+      "offset": 2816,
+      "target_offset": 17408,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 2976,
+      "target_offset": 17408,
+      "kind": "buffer48"
+    },
+    {
+      "offset": 2840,
+      "target_offset": 17412,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 2992,
+      "target_offset": 17412,
+      "kind": "buffer48"
+    },
+    {
+      "offset": 2864,
+      "target_offset": 30720,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 3008,
+      "target_offset": 30720,
+      "kind": "buffer48"
+    },
+    {
+      "offset": 2888,
+      "target_offset": 37376,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 3024,
+      "target_offset": 37376,
+      "kind": "buffer48"
+    },
+    {
+      "offset": 2912,
+      "target_offset": 50688,
+      "kind": "pointer64"
+    },
+    {
+      "offset": 3040,
+      "target_offset": 50688,
+      "kind": "buffer48"
+    }
+  ],
+  "limitations": [
+    "all six donor LOD slots use the same imported geometry; no simplified LODs",
+    "native renderer instance attachment and node activation are not implemented here",
+    "no GPU lifetime or retirement contract is established by staging"
+  ]
+}

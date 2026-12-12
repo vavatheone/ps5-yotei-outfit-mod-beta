@@ -1,0 +1,12 @@
+dist/
+.venv/
+__pycache__/
+*.pyc
+*.o
+*.elf
+.DS_Store
+native/tools/local.json
+*.dSYM/
+native/yotei-outfit/test-*
+!native/yotei-outfit/test-*.c
+!native/yotei-outfit/test_*.py

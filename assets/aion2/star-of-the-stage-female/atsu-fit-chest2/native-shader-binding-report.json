@@ -1,0 +1,146 @@
+{
+  "pid": 104,
+  "base": "0x400000",
+  "read_only": true,
+  "hero_observation": "0x102221e5a0",
+  "hero_vtable": "0x20dc658",
+  "shader_manager": "0x1020915880",
+  "mesh_set": "0x101f701160",
+  "source": "0x807b592570",
+  "render_metadata": "0x807b625130",
+  "shader_samples": [
+    {
+      "source_group": 64,
+      "mesh": "0x8032b04630",
+      "shader": "0x80336453d0",
+      "type": "0x3da",
+      "shader_identifier": "0xcb57d4f1eb26dfaa",
+      "effect": "0x8030aecbe0",
+      "effect_type": "0x3d7",
+      "effect_signature": "0xc7557b6a7bee71b5",
+      "effect_table_keys": [
+        "0xd06f82fe4fe56926",
+        "0x7b8409efbcf42c1c",
+        "0xd071da6473f9c686",
+        "0x29c702a1e2f0d167",
+        "0x645c3655c8bb",
+        "0x3c776b36c527f674",
+        "0x3b1e4a50cc91be3f",
+        "0x51cc0e5d1804464f",
+        "0x201ec0a5190154d4",
+        "0x201ec0a4f99f3340",
+        "0x794e5207a1f495c2",
+        "0x95ad607818599e8f"
+      ],
+      "keyed_record_array": "0x8033645480",
+      "keyed_record_count": 12
+    },
+    {
+      "source_group": 321,
+      "mesh": "0x807bbbc950",
+      "shader": "0x807c3aa2e0",
+      "type": "0x3da",
+      "shader_identifier": "0x9a126470ff5945d7",
+      "effect": "0x80268beb60",
+      "effect_type": "0x3d7",
+      "effect_signature": "0x4c370a3a36cff7e6",
+      "effect_table_keys": [
+        "0xd06f82fe4fe56926",
+        "0x7b8409efbcf42c1c",
+        "0x29c702a1e2f0d167",
+        "0xf9f1e7121064acb",
+        "0x7c30eb50299ad90c",
+        "0x2ec5ef5d4be0c00a",
+        "0xcfe36cff2de6c119",
+        "0x3a36588489303f5d",
+        "0x29c702a1bdb9f131"
+      ],
+      "keyed_record_array": "0x807c3aa390",
+      "keyed_record_count": 9
+    },
+    {
+      "source_group": 342,
+      "mesh": "0x807b969540",
+      "shader": "0x807c2d1830",
+      "type": "0x3da",
+      "shader_identifier": "0xe1f7329f8357e19",
+      "effect": "0x8026894690",
+      "effect_type": null,
+      "effect_signature": null,
+      "effect_table_keys": [],
+      "keyed_record_array": "0x807c2d18e0",
+      "keyed_record_count": 21
+    }
+  ],
+  "group321_render_nodes": [
+    {
+      "index": 482,
+      "geometry": "0x807bf50b80",
+      "geometry_shader_key": "0xc4428267015b950b"
+    },
+    {
+      "index": 483,
+      "geometry": "0x807bf50d10",
+      "geometry_shader_key": "0xc4428267015b950b"
+    },
+    {
+      "index": 484,
+      "geometry": "0x807bf50ea0",
+      "geometry_shader_key": "0x1ff74fd54b29a950"
+    },
+    {
+      "index": 485,
+      "geometry": "0x807bf51030",
+      "geometry_shader_key": "0xc8370e4cf68b4c59"
+    },
+    {
+      "index": 486,
+      "geometry": "0x807bf511c0",
+      "geometry_shader_key": "0xc8370e4cf68b4c59"
+    },
+    {
+      "index": 487,
+      "geometry": "0x807bf51350",
+      "geometry_shader_key": "0x2fa73dad6e024f5d"
+    },
+    {
+      "index": 488,
+      "geometry": "0x807bf514e0",
+      "geometry_shader_key": "0xc4428267015b950b"
+    },
+    {
+      "index": 489,
+      "geometry": "0x807bf51670",
+      "geometry_shader_key": "0xc4428267015b950b"
+    },
+    {
+      "index": 490,
+      "geometry": "0x807bf51800",
+      "geometry_shader_key": "0xffffffffffffffff"
+    },
+    {
+      "index": 491,
+      "geometry": "0x807bf51990",
+      "geometry_shader_key": "0x9a126470ff5945d7"
+    }
+  ],
+  "shader_matches_in_group321": {
+    "64": [],
+    "321": [
+      491
+    ],
+    "342": []
+  },
+  "named_lookup_observation": {
+    "root": "0x807b5924f0",
+    "table": "0x807c51ad90",
+    "count": 0,
+    "entries": "0x0"
+  },
+  "findings": [
+    "sampled body and clothing SFx signatures differ; native replacement has compatibility checks",
+    "group321 mesh-table shader identifier matches render node491; its first node482 uses a different shader",
+    "named shader lookup table was empty in captured snapshot; no new-resource loader inferred",
+    "dynamic pointers are historical observations, not verified current addresses or a write manifest"
+  ]
+}

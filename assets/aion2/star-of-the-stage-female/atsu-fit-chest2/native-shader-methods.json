@@ -1,0 +1,41 @@
+{
+  "methods": [
+    {
+      "name": "TRY_SET_RUNTIME_SHADER_PARAM",
+      "record": "0x1d82af0",
+      "handler": "0x6125c0",
+      "hash_verified": true
+    },
+    {
+      "name": "REPLACE_SHADER",
+      "record": "0x1d82bd0",
+      "handler": "0x6125f0",
+      "hash_verified": true
+    },
+    {
+      "name": "REPLACE_SHADER_PROXY",
+      "record": "0x1d82c40",
+      "handler": "0x5f0220",
+      "hash_verified": true
+    },
+    {
+      "name": "SET_SHADER_GROUP",
+      "record": "0x1d82cb0",
+      "handler": "0x612600",
+      "hash_verified": true
+    }
+  ],
+  "addresses": "image-relative; inspected target build only",
+  "inspected_helpers": {
+    "runtime_param_value_dispatch": "0xdd7b20",
+    "named_shader_lookup": "0x142c380",
+    "direct_shader_replacement": "0x142c4d0",
+    "manager_binding_update": "0xdd5080",
+    "mesh_node_binding_update": "0x126d4f0"
+  },
+  "limitations": [
+    "descriptor verification is not a runtime call contract or loaded-resource proof",
+    "new GPU textures/material allocation and registered shader lifecycle remain unresolved"
+  ],
+  "read_only": true
+}

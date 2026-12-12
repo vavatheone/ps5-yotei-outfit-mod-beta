@@ -1,0 +1,208 @@
+{
+  "status": "address-free upload image; no native texture/material/draw registration",
+  "bytes": 8388608,
+  "used_bytes": 4300002,
+  "unused_bytes": 4088606,
+  "sha256": "b787a7113ea4cb52144a6a6ae4538a32cf569f597e1789f2a217e127030bc84a",
+  "fnv64": "825a3d44ae17acc7",
+  "vertices": 1659,
+  "triangles": 2931,
+  "sections": [
+    {
+      "name": "positions",
+      "kind": 1,
+      "offset": 4096,
+      "bytes": 13272,
+      "alignment": 256,
+      "fnv64": "2e08ca3765f698bc",
+      "sha256": "e85ee03851bdc576b25013e3bf6990a31011691046dfad322bc74a092d5aace9"
+    },
+    {
+      "name": "normal-tangent",
+      "kind": 1,
+      "offset": 17408,
+      "bytes": 13272,
+      "alignment": 256,
+      "fnv64": "241974d9bc84b263",
+      "sha256": "da6bba8e8fda76f9b2caf8e9c48996a8ba4c8ddf53975ce8c5632c3efde03085"
+    },
+    {
+      "name": "uv",
+      "kind": 1,
+      "offset": 30720,
+      "bytes": 6636,
+      "alignment": 256,
+      "fnv64": "326170220478299f",
+      "sha256": "7c64793c84abfa9451fb0f3bbeebd22a22412ba87ecbebf0fef6bb0c0b43235d"
+    },
+    {
+      "name": "joints",
+      "kind": 1,
+      "offset": 37376,
+      "bytes": 13272,
+      "alignment": 256,
+      "fnv64": "9481076b08d1939d",
+      "sha256": "2bb88d6e86c57faee3afc29df36e13f588ee2992b1bf862eae9f4f96f49ad079"
+    },
+    {
+      "name": "weights",
+      "kind": 1,
+      "offset": 50688,
+      "bytes": 6636,
+      "alignment": 256,
+      "fnv64": "d09bc0be60577698",
+      "sha256": "97987a19d4ceb3cc12c89028b61c956753321afe2557be712973af56ac259232"
+    },
+    {
+      "name": "indices",
+      "kind": 1,
+      "offset": 57344,
+      "bytes": 17586,
+      "alignment": 256,
+      "fnv64": "0af620ee5ba807c0",
+      "sha256": "6ec26acc89f00f233c4fc5fc60ef7505873cbe34cfb4c1147721d34e8e4f87b6"
+    },
+    {
+      "name": "tangent-sign",
+      "kind": 1,
+      "offset": 75008,
+      "bytes": 1659,
+      "alignment": 256,
+      "fnv64": "fc0afac6d545b77a",
+      "sha256": "25f7454febf2174417956ea755e24df951a4a16fa45d00cdc04d78c39db7969b"
+    },
+    {
+      "name": "basecolor-bc1",
+      "kind": 2,
+      "offset": 77824,
+      "bytes": 700416,
+      "alignment": 4096,
+      "fnv64": "2e8fcce21b603a21",
+      "sha256": "4ba5ab313cae3bf29e89d4f54c53b85a2032c1d18db95246040284e8772646fe"
+    },
+    {
+      "name": "normal-bc5",
+      "kind": 2,
+      "offset": 778240,
+      "bytes": 1400832,
+      "alignment": 4096,
+      "fnv64": "693705cd5050158a",
+      "sha256": "c00183d60da06d172945edfa31f0e08b3c72fadc6d01d7a536e40eda19a0b2bd"
+    },
+    {
+      "name": "occlusion-bc4",
+      "kind": 2,
+      "offset": 2179072,
+      "bytes": 700416,
+      "alignment": 4096,
+      "fnv64": "a8811072fb378b06",
+      "sha256": "aa20b52defb42f9ef03cfaed18a43120925a9ccf0a5e0732c814a95effe4259c"
+    },
+    {
+      "name": "roughness-bc4",
+      "kind": 2,
+      "offset": 2879488,
+      "bytes": 700416,
+      "alignment": 4096,
+      "fnv64": "eaec5183c5fa8041",
+      "sha256": "32e5b8396d9205cf01bc51f91bf528216d6a5f44599e7182dd1d9a207b7ad97a"
+    },
+    {
+      "name": "metalness-bc4",
+      "kind": 2,
+      "offset": 3579904,
+      "bytes": 700416,
+      "alignment": 4096,
+      "fnv64": "e4b3e494454aa049",
+      "sha256": "d3c4635d9e992e4a440d3c174213f2a8308f2eadbf9091bfe6ac25085e573b64"
+    },
+    {
+      "name": "geometry-metadata",
+      "kind": 3,
+      "offset": 4280320,
+      "bytes": 3355,
+      "alignment": 256,
+      "fnv64": "b84600123636db59",
+      "sha256": "b49c8b6ae1f381987a2b52545c53423744fe6fd2ccd1018250a83deb8f8359bb"
+    },
+    {
+      "name": "texture-metadata",
+      "kind": 3,
+      "offset": 4283904,
+      "bytes": 16098,
+      "alignment": 256,
+      "fnv64": "8b10507be7557b77",
+      "sha256": "0f6e9ec38bd2ecf2945ed49e97a41f4235ccac9f0b97d6c264458f71bb75c4d6"
+    }
+  ],
+  "attributes": [
+    {
+      "semantic": "position",
+      "file": "positions.bin",
+      "format": 66,
+      "stride": 8,
+      "byte_offset": 0,
+      "count": 1659,
+      "upload_offset": 4096
+    },
+    {
+      "semantic": "extra_position_channel_candidate",
+      "file": "positions.bin",
+      "format": 13,
+      "stride": 8,
+      "byte_offset": 6,
+      "count": 1659,
+      "upload_offset": 4102
+    },
+    {
+      "semantic": "normal",
+      "file": "normal-tangent.bin",
+      "format": 51,
+      "stride": 8,
+      "byte_offset": 0,
+      "count": 1659,
+      "upload_offset": 17408
+    },
+    {
+      "semantic": "tangent",
+      "file": "normal-tangent.bin",
+      "format": 51,
+      "stride": 8,
+      "byte_offset": 4,
+      "count": 1659,
+      "upload_offset": 17412
+    },
+    {
+      "semantic": "uv",
+      "file": "uv.bin",
+      "format": 23,
+      "stride": 4,
+      "byte_offset": 0,
+      "count": 1659,
+      "upload_offset": 30720
+    },
+    {
+      "semantic": "joints",
+      "file": "joints.bin",
+      "format": 70,
+      "stride": 8,
+      "byte_offset": 0,
+      "count": 1659,
+      "upload_offset": 37376
+    },
+    {
+      "semantic": "weights",
+      "file": "weights.bin",
+      "format": 56,
+      "stride": 4,
+      "byte_offset": 0,
+      "count": 1659,
+      "upload_offset": 50688
+    }
+  ],
+  "limitations": [
+    "geometry/sign channels remain shader-layout candidates",
+    "three BC4 channels remain separate until native shader semantics are resolved",
+    "native material/texture registration and draw/LOD attachment are not contained in this image"
+  ]
+}

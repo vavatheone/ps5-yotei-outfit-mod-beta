@@ -1,0 +1,19 @@
+{
+  "status": "offline BC4 alpha candidate; not published",
+  "parameter_name": "g_texalpha",
+  "parameter_hash": "0x29c702a1bdb9f131",
+  "slot": 8,
+  "format": 175,
+  "swizzle_mode": 5,
+  "width": 1024,
+  "height": 1024,
+  "last_mip": 10,
+  "threshold_matches_imported_bc1": 85,
+  "covered_pixels": 956051,
+  "bytes": 700416,
+  "mip0_offset": 176128,
+  "sha256": "a50e884ce1217ae70f8f7ded03641e634ea4fcd7355a0eab71bd19aa4a222e5c",
+  "fnv64": "e57fc3090dfce511",
+  "rgba_sha256": "b46fc979ddbfd55df56a8066eefa710e0957333ec310dd4a46523e58262f4fdb",
+  "limitation": "native alpha threshold/pass behavior and visual result still require verification"
+}

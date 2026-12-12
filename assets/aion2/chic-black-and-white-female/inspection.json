@@ -1,0 +1,66 @@
+{
+  "item": "40057102 Chic Black and White (Greaves)",
+  "resource": "armor:GF_Tweed_01",
+  "files": [
+    {
+      "file": "mesh/character/player/gf/armor/special/gf_tweed_01/gf_tweed_01_pants.f0f94fa6045d.glb",
+      "bytes": 456108,
+      "sha256": "f0f94fa6045dae1a4247847ea2c2b644defe590902198e45396eb374ba343ad2"
+    },
+    {
+      "file": "mesh/character/player/gf/armor/special/gf_xmas_02/gf_xmas_02_pants_clip.d7897f300af7.glb",
+      "bytes": 1152,
+      "sha256": "d7897f300af7fd57e9b56774947917ea63196768d9872d1d5b1182b0b882a460"
+    },
+    {
+      "file": "tex/25b6a6157ae8572b53204017.png",
+      "bytes": 28334,
+      "sha256": "25b6a6157ae8572b53204017c14d22f82bc7602fb321e7a8e1a5f7a28186ca3c"
+    },
+    {
+      "file": "tex/3318a0bc9c0ba7beeb8c8b5e.webp",
+      "bytes": 165994,
+      "sha256": "3318a0bc9c0ba7beeb8c8b5eaabd0e5df013bc146cdfa3f7e31323f62235904b"
+    },
+    {
+      "file": "tex/9897f27497537da7964db73e.webp",
+      "bytes": 52708,
+      "sha256": "9897f27497537da7964db73ed211adfeac4731e97b14a94523c127c5c493c7fe"
+    },
+    {
+      "file": "tex/ad839a630514971ee4b92719.jpg",
+      "bytes": 565995,
+      "sha256": "ad839a630514971ee4b9271997ad1838b62a24f118f86cab070af8c4e41fcce2"
+    },
+    {
+      "file": "tex/b9cc7aeaf1bc58900030c444.jpg",
+      "bytes": 225321,
+      "sha256": "b9cc7aeaf1bc58900030c444e6e79a404d9340f3a8ee856be7b185888db2e887"
+    },
+    {
+      "file": "tex/d7348659808c820a88775d9d.webp",
+      "bytes": 41132,
+      "sha256": "d7348659808c820a88775d9d1dd730fca838e20295eba7e9ab6c8f9047428cc4"
+    },
+    {
+      "file": "tex/df796d8930573f03e811e999.png",
+      "bytes": 119633,
+      "sha256": "df796d8930573f03e811e9990de2ce04b0210dcea084a44921572f1bfec36b35"
+    },
+    {
+      "file": "tex/e54cd591f4258316e614d5d1.webp",
+      "bytes": 87958,
+      "sha256": "e54cd591f4258316e614d5d1e5d931a7834c0d59f1ce0163a98f7dc5cb93ce49"
+    },
+    {
+      "file": "tex/f442216efc1dbc8f381289ee.webp",
+      "bytes": 4144,
+      "sha256": "f442216efc1dbc8f381289eee01efcabc92b089fb67dd30c0ab1cc239e740177"
+    },
+    {
+      "file": "tex/fa767901c460808fa4f7a9fd.webp",
+      "bytes": 48892,
+      "sha256": "fa767901c460808fa4f7a9fd39b754d5c26f3024c85fd73ae5d0696a017d7fb1"
+    }
+  ]
+}

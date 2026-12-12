@@ -1,0 +1,1184 @@
+{
+  "pid": 104,
+  "status": "offline capacity audit only; native overlay/material path unresolved",
+  "candidates": [
+    {
+      "source_group": 8,
+      "group_mesh_range": [
+        24,
+        30
+      ],
+      "mesh": "0x807c129fd0",
+      "mesh_identifier": "0x126a36794efec8b6",
+      "material_binding": "0x807c3c6460",
+      "material_type": null,
+      "vertex_capacity": 1502,
+      "triangle_capacity": 2842,
+      "fits_vertex_and_index_counts": false,
+      "fits_existing_position_quantization": false,
+      "attributes": [
+        {
+          "format": 66,
+          "stride": 8,
+          "count": 1502,
+          "stream": "0x902c903924"
+        },
+        {
+          "format": 13,
+          "stride": 8,
+          "count": 1502,
+          "stream": "0x902c90392a"
+        },
+        {
+          "format": 51,
+          "stride": 8,
+          "count": 1502,
+          "stream": "0x902c906814"
+        },
+        {
+          "format": 51,
+          "stride": 8,
+          "count": 1502,
+          "stream": "0x902c906818"
+        },
+        {
+          "format": 23,
+          "stride": 8,
+          "count": 1502,
+          "stream": "0x902c909704"
+        },
+        {
+          "format": 56,
+          "stride": 8,
+          "count": 1502,
+          "stream": "0x902c909708"
+        },
+        {
+          "format": 70,
+          "stride": 8,
+          "count": 1502,
+          "stream": "0x902c90c5f4"
+        },
+        {
+          "format": 56,
+          "stride": 4,
+          "count": 1502,
+          "stream": "0x902c90f4e4"
+        }
+      ],
+      "independent_overlay_verified": false,
+      "native_material_loading_verified": false
+    },
+    {
+      "source_group": 10,
+      "group_mesh_range": [
+        30,
+        36
+      ],
+      "mesh": "0x807c127ab0",
+      "mesh_identifier": "0x1351099ebbe455fc",
+      "material_binding": "0x807c3c6460",
+      "material_type": null,
+      "vertex_capacity": 1502,
+      "triangle_capacity": 2842,
+      "fits_vertex_and_index_counts": false,
+      "fits_existing_position_quantization": false,
+      "attributes": [
+        {
+          "format": 66,
+          "stride": 8,
+          "count": 1502,
+          "stream": "0x902c8939b0"
+        },
+        {
+          "format": 13,
+          "stride": 8,
+          "count": 1502,
+          "stream": "0x902c8939b6"
+        },
+        {
+          "format": 51,
+          "stride": 8,
+          "count": 1502,
+          "stream": "0x902c8968a0"
+        },
+        {
+          "format": 51,
+          "stride": 8,
+          "count": 1502,
+          "stream": "0x902c8968a4"
+        },
+        {
+          "format": 23,
+          "stride": 8,
+          "count": 1502,
+          "stream": "0x902c899790"
+        },
+        {
+          "format": 56,
+          "stride": 8,
+          "count": 1502,
+          "stream": "0x902c899794"
+        },
+        {
+          "format": 70,
+          "stride": 8,
+          "count": 1502,
+          "stream": "0x902c89c680"
+        },
+        {
+          "format": 56,
+          "stride": 4,
+          "count": 1502,
+          "stream": "0x902c89f570"
+        }
+      ],
+      "independent_overlay_verified": false,
+      "native_material_loading_verified": false
+    },
+    {
+      "source_group": 20,
+      "group_mesh_range": [
+        60,
+        66
+      ],
+      "mesh": "0x8032ad2e30",
+      "mesh_identifier": "0x44acbba6a2c00f5d",
+      "material_binding": "0x80336691e0",
+      "material_type": null,
+      "vertex_capacity": 317,
+      "triangle_capacity": 562,
+      "fits_vertex_and_index_counts": false,
+      "fits_existing_position_quantization": false,
+      "attributes": [
+        {
+          "format": 66,
+          "stride": 8,
+          "count": 317,
+          "stream": "0x902c974384"
+        },
+        {
+          "format": 13,
+          "stride": 8,
+          "count": 317,
+          "stream": "0x902c97438a"
+        },
+        {
+          "format": 51,
+          "stride": 8,
+          "count": 317,
+          "stream": "0x902c974d6c"
+        },
+        {
+          "format": 51,
+          "stride": 8,
+          "count": 317,
+          "stream": "0x902c974d70"
+        },
+        {
+          "format": 23,
+          "stride": 8,
+          "count": 317,
+          "stream": "0x902c975754"
+        },
+        {
+          "format": 56,
+          "stride": 8,
+          "count": 317,
+          "stream": "0x902c975758"
+        },
+        {
+          "format": 70,
+          "stride": 8,
+          "count": 317,
+          "stream": "0x902c97613c"
+        },
+        {
+          "format": 56,
+          "stride": 4,
+          "count": 317,
+          "stream": "0x902c976b24"
+        }
+      ],
+      "independent_overlay_verified": false,
+      "native_material_loading_verified": false
+    },
+    {
+      "source_group": 22,
+      "group_mesh_range": [
+        66,
+        72
+      ],
+      "mesh": "0x8032adf430",
+      "mesh_identifier": "0x45938ecc0fa59ca3",
+      "material_binding": "0x80336691e0",
+      "material_type": null,
+      "vertex_capacity": 317,
+      "triangle_capacity": 562,
+      "fits_vertex_and_index_counts": false,
+      "fits_existing_position_quantization": false,
+      "attributes": [
+        {
+          "format": 66,
+          "stride": 8,
+          "count": 317,
+          "stream": "0x902c964370"
+        },
+        {
+          "format": 13,
+          "stride": 8,
+          "count": 317,
+          "stream": "0x902c964376"
+        },
+        {
+          "format": 51,
+          "stride": 8,
+          "count": 317,
+          "stream": "0x902c964d58"
+        },
+        {
+          "format": 51,
+          "stride": 8,
+          "count": 317,
+          "stream": "0x902c964d5c"
+        },
+        {
+          "format": 23,
+          "stride": 8,
+          "count": 317,
+          "stream": "0x902c965740"
+        },
+        {
+          "format": 56,
+          "stride": 8,
+          "count": 317,
+          "stream": "0x902c965744"
+        },
+        {
+          "format": 70,
+          "stride": 8,
+          "count": 317,
+          "stream": "0x902c966128"
+        },
+        {
+          "format": 56,
+          "stride": 4,
+          "count": 317,
+          "stream": "0x902c966b10"
+        }
+      ],
+      "independent_overlay_verified": false,
+      "native_material_loading_verified": false
+    },
+    {
+      "source_group": 32,
+      "group_mesh_range": [
+        96,
+        102
+      ],
+      "mesh": "0x8032aeadd0",
+      "mesh_identifier": "0xcdbc21762a0f6c33",
+      "material_binding": "0x80336691e0",
+      "material_type": null,
+      "vertex_capacity": 1550,
+      "triangle_capacity": 2726,
+      "fits_vertex_and_index_counts": false,
+      "fits_existing_position_quantization": false,
+      "attributes": [
+        {
+          "format": 66,
+          "stride": 8,
+          "count": 1550,
+          "stream": "0x902ca253e0"
+        },
+        {
+          "format": 13,
+          "stride": 8,
+          "count": 1550,
+          "stream": "0x902ca253e6"
+        },
+        {
+          "format": 51,
+          "stride": 8,
+          "count": 1550,
+          "stream": "0x902ca28450"
+        },
+        {
+          "format": 51,
+          "stride": 8,
+          "count": 1550,
+          "stream": "0x902ca28454"
+        },
+        {
+          "format": 23,
+          "stride": 8,
+          "count": 1550,
+          "stream": "0x902ca2b4c0"
+        },
+        {
+          "format": 56,
+          "stride": 8,
+          "count": 1550,
+          "stream": "0x902ca2b4c4"
+        },
+        {
+          "format": 70,
+          "stride": 8,
+          "count": 1550,
+          "stream": "0x902ca2e530"
+        },
+        {
+          "format": 56,
+          "stride": 4,
+          "count": 1550,
+          "stream": "0x902ca315a0"
+        }
+      ],
+      "independent_overlay_verified": false,
+      "native_material_loading_verified": false
+    },
+    {
+      "source_group": 34,
+      "group_mesh_range": [
+        102,
+        108
+      ],
+      "mesh": "0x8032aec690",
+      "mesh_identifier": "0xcea2f49b96f4f979",
+      "material_binding": "0x80336691e0",
+      "material_type": null,
+      "vertex_capacity": 1550,
+      "triangle_capacity": 2726,
+      "fits_vertex_and_index_counts": false,
+      "fits_existing_position_quantization": false,
+      "attributes": [
+        {
+          "format": 66,
+          "stride": 8,
+          "count": 1550,
+          "stream": "0x902c995204"
+        },
+        {
+          "format": 13,
+          "stride": 8,
+          "count": 1550,
+          "stream": "0x902c99520a"
+        },
+        {
+          "format": 51,
+          "stride": 8,
+          "count": 1550,
+          "stream": "0x902c998274"
+        },
+        {
+          "format": 51,
+          "stride": 8,
+          "count": 1550,
+          "stream": "0x902c998278"
+        },
+        {
+          "format": 23,
+          "stride": 8,
+          "count": 1550,
+          "stream": "0x902c99b2e4"
+        },
+        {
+          "format": 56,
+          "stride": 8,
+          "count": 1550,
+          "stream": "0x902c99b2e8"
+        },
+        {
+          "format": 70,
+          "stride": 8,
+          "count": 1550,
+          "stream": "0x902c99e354"
+        },
+        {
+          "format": 56,
+          "stride": 4,
+          "count": 1550,
+          "stream": "0x902c9a13c4"
+        }
+      ],
+      "independent_overlay_verified": false,
+      "native_material_loading_verified": false
+    },
+    {
+      "source_group": 36,
+      "group_mesh_range": [
+        108,
+        114
+      ],
+      "mesh": "0x8032aeebb0",
+      "mesh_identifier": "0x1eaad06867995c69",
+      "material_binding": "0x803366ad60",
+      "material_type": null,
+      "vertex_capacity": 4316,
+      "triangle_capacity": 7864,
+      "fits_vertex_and_index_counts": true,
+      "fits_existing_position_quantization": false,
+      "attributes": [
+        {
+          "format": 66,
+          "stride": 8,
+          "count": 4316,
+          "stream": "0x902cad8748"
+        },
+        {
+          "format": 13,
+          "stride": 8,
+          "count": 4316,
+          "stream": "0x902cad874e"
+        },
+        {
+          "format": 51,
+          "stride": 8,
+          "count": 4316,
+          "stream": "0x902cae0e28"
+        },
+        {
+          "format": 51,
+          "stride": 8,
+          "count": 4316,
+          "stream": "0x902cae0e2c"
+        },
+        {
+          "format": 23,
+          "stride": 8,
+          "count": 4316,
+          "stream": "0x902cae9508"
+        },
+        {
+          "format": 56,
+          "stride": 8,
+          "count": 4316,
+          "stream": "0x902cae950c"
+        },
+        {
+          "format": 70,
+          "stride": 8,
+          "count": 4316,
+          "stream": "0x902caf1be8"
+        },
+        {
+          "format": 56,
+          "stride": 4,
+          "count": 4316,
+          "stream": "0x902cafa2c8"
+        }
+      ],
+      "independent_overlay_verified": false,
+      "native_material_loading_verified": false
+    },
+    {
+      "source_group": 38,
+      "group_mesh_range": [
+        114,
+        120
+      ],
+      "mesh": "0x8032af4eb0",
+      "mesh_identifier": "0x1f91a38dd47ee9af",
+      "material_binding": "0x803366c3e0",
+      "material_type": null,
+      "vertex_capacity": 4316,
+      "triangle_capacity": 7864,
+      "fits_vertex_and_index_counts": true,
+      "fits_existing_position_quantization": false,
+      "attributes": [
+        {
+          "format": 66,
+          "stride": 8,
+          "count": 4316,
+          "stream": "0x902ca78814"
+        },
+        {
+          "format": 13,
+          "stride": 8,
+          "count": 4316,
+          "stream": "0x902ca7881a"
+        },
+        {
+          "format": 51,
+          "stride": 8,
+          "count": 4316,
+          "stream": "0x902ca80ef4"
+        },
+        {
+          "format": 51,
+          "stride": 8,
+          "count": 4316,
+          "stream": "0x902ca80ef8"
+        },
+        {
+          "format": 23,
+          "stride": 8,
+          "count": 4316,
+          "stream": "0x902ca895d4"
+        },
+        {
+          "format": 56,
+          "stride": 8,
+          "count": 4316,
+          "stream": "0x902ca895d8"
+        },
+        {
+          "format": 70,
+          "stride": 8,
+          "count": 4316,
+          "stream": "0x902ca91cb4"
+        },
+        {
+          "format": 56,
+          "stride": 4,
+          "count": 4316,
+          "stream": "0x902ca9a394"
+        }
+      ],
+      "independent_overlay_verified": false,
+      "native_material_loading_verified": false
+    },
+    {
+      "source_group": 44,
+      "group_mesh_range": [
+        132,
+        138
+      ],
+      "mesh": "0x8032af6770",
+      "mesh_identifier": "0x71ac27a47b656336",
+      "material_binding": "0x80336691e0",
+      "material_type": null,
+      "vertex_capacity": 609,
+      "triangle_capacity": 1122,
+      "fits_vertex_and_index_counts": false,
+      "fits_existing_position_quantization": false,
+      "attributes": [
+        {
+          "format": 66,
+          "stride": 8,
+          "count": 609,
+          "stream": "0x902cbd80e4"
+        },
+        {
+          "format": 13,
+          "stride": 8,
+          "count": 609,
+          "stream": "0x902cbd80ea"
+        },
+        {
+          "format": 51,
+          "stride": 8,
+          "count": 609,
+          "stream": "0x902cbd93ec"
+        },
+        {
+          "format": 51,
+          "stride": 8,
+          "count": 609,
+          "stream": "0x902cbd93f0"
+        },
+        {
+          "format": 23,
+          "stride": 8,
+          "count": 609,
+          "stream": "0x902cbda6f4"
+        },
+        {
+          "format": 56,
+          "stride": 8,
+          "count": 609,
+          "stream": "0x902cbda6f8"
+        },
+        {
+          "format": 70,
+          "stride": 8,
+          "count": 609,
+          "stream": "0x902cbdb9fc"
+        },
+        {
+          "format": 56,
+          "stride": 4,
+          "count": 609,
+          "stream": "0x902cbdcd04"
+        }
+      ],
+      "independent_overlay_verified": false,
+      "native_material_loading_verified": false
+    },
+    {
+      "source_group": 50,
+      "group_mesh_range": [
+        150,
+        156
+      ],
+      "mesh": "0x8032afca70",
+      "mesh_identifier": "0x7292fac9e84af07c",
+      "material_binding": "0x80336691e0",
+      "material_type": null,
+      "vertex_capacity": 609,
+      "triangle_capacity": 1122,
+      "fits_vertex_and_index_counts": false,
+      "fits_existing_position_quantization": false,
+      "attributes": [
+        {
+          "format": 66,
+          "stride": 8,
+          "count": 609,
+          "stream": "0x902cbc80b8"
+        },
+        {
+          "format": 13,
+          "stride": 8,
+          "count": 609,
+          "stream": "0x902cbc80be"
+        },
+        {
+          "format": 51,
+          "stride": 8,
+          "count": 609,
+          "stream": "0x902cbc93c0"
+        },
+        {
+          "format": 51,
+          "stride": 8,
+          "count": 609,
+          "stream": "0x902cbc93c4"
+        },
+        {
+          "format": 23,
+          "stride": 8,
+          "count": 609,
+          "stream": "0x902cbca6c8"
+        },
+        {
+          "format": 56,
+          "stride": 8,
+          "count": 609,
+          "stream": "0x902cbca6cc"
+        },
+        {
+          "format": 70,
+          "stride": 8,
+          "count": 609,
+          "stream": "0x902cbcb9d0"
+        },
+        {
+          "format": 56,
+          "stride": 4,
+          "count": 609,
+          "stream": "0x902cbcccd8"
+        }
+      ],
+      "independent_overlay_verified": false,
+      "native_material_loading_verified": false
+    },
+    {
+      "source_group": 64,
+      "group_mesh_range": [
+        192,
+        198
+      ],
+      "mesh": "0x8032b04630",
+      "mesh_identifier": "0x11389628e86da227",
+      "material_binding": "0x80336453d0",
+      "material_type": "0x3da",
+      "vertex_capacity": 2677,
+      "triangle_capacity": 5048,
+      "fits_vertex_and_index_counts": true,
+      "fits_existing_position_quantization": true,
+      "attributes": [
+        {
+          "format": 66,
+          "stride": 8,
+          "count": 2677,
+          "stream": "0x902cc42e30"
+        },
+        {
+          "format": 13,
+          "stride": 8,
+          "count": 2677,
+          "stream": "0x902cc42e36"
+        },
+        {
+          "format": 51,
+          "stride": 8,
+          "count": 2677,
+          "stream": "0x902cc481d8"
+        },
+        {
+          "format": 51,
+          "stride": 8,
+          "count": 2677,
+          "stream": "0x902cc481dc"
+        },
+        {
+          "format": 23,
+          "stride": 8,
+          "count": 2677,
+          "stream": "0x902cc4d580"
+        },
+        {
+          "format": 56,
+          "stride": 8,
+          "count": 2677,
+          "stream": "0x902cc4d584"
+        },
+        {
+          "format": 70,
+          "stride": 8,
+          "count": 2677,
+          "stream": "0x902cc52928"
+        },
+        {
+          "format": 56,
+          "stride": 4,
+          "count": 2677,
+          "stream": "0x902cc57cd0"
+        }
+      ],
+      "independent_overlay_verified": false,
+      "native_material_loading_verified": false
+    },
+    {
+      "source_group": 321,
+      "group_mesh_range": [
+        4282,
+        4341
+      ],
+      "mesh": "0x807bbbc950",
+      "mesh_identifier": "0x1cb622f07f447355",
+      "material_binding": "0x807c3aa2e0",
+      "material_type": "0x3da",
+      "vertex_capacity": 6060,
+      "triangle_capacity": 9264,
+      "fits_vertex_and_index_counts": true,
+      "fits_existing_position_quantization": true,
+      "attributes": [
+        {
+          "format": 66,
+          "stride": 8,
+          "count": 6060,
+          "stream": "0x9039765904"
+        },
+        {
+          "format": 13,
+          "stride": 8,
+          "count": 6060,
+          "stream": "0x903976590a"
+        },
+        {
+          "format": 51,
+          "stride": 8,
+          "count": 6060,
+          "stream": "0x9039771664"
+        },
+        {
+          "format": 51,
+          "stride": 8,
+          "count": 6060,
+          "stream": "0x9039771668"
+        },
+        {
+          "format": 23,
+          "stride": 4,
+          "count": 6060,
+          "stream": "0x903977d3c4"
+        },
+        {
+          "format": 70,
+          "stride": 8,
+          "count": 6060,
+          "stream": "0x9039783274"
+        },
+        {
+          "format": 56,
+          "stride": 4,
+          "count": 6060,
+          "stream": "0x903978efd4"
+        }
+      ],
+      "independent_overlay_verified": false,
+      "native_material_loading_verified": false
+    },
+    {
+      "source_group": 330,
+      "group_mesh_range": [
+        4419,
+        4622
+      ],
+      "mesh": "0x807ba0de90",
+      "mesh_identifier": "0xbbcceaea4d176953",
+      "material_binding": "0x807c3cde10",
+      "material_type": null,
+      "vertex_capacity": 288,
+      "triangle_capacity": 96,
+      "fits_vertex_and_index_counts": false,
+      "fits_existing_position_quantization": true,
+      "attributes": [
+        {
+          "format": 66,
+          "stride": 8,
+          "count": 288,
+          "stream": "0x9039ea11ac"
+        },
+        {
+          "format": 13,
+          "stride": 8,
+          "count": 288,
+          "stream": "0x9039ea11b2"
+        },
+        {
+          "format": 23,
+          "stride": 8,
+          "count": 288,
+          "stream": "0x9039ea1aac"
+        },
+        {
+          "format": 23,
+          "stride": 8,
+          "count": 288,
+          "stream": "0x9039ea1ab0"
+        },
+        {
+          "format": 51,
+          "stride": 8,
+          "count": 288,
+          "stream": "0x9039ea23ac"
+        },
+        {
+          "format": 51,
+          "stride": 8,
+          "count": 288,
+          "stream": "0x9039ea23b0"
+        },
+        {
+          "format": 70,
+          "stride": 8,
+          "count": 288,
+          "stream": "0x9039ea2cac"
+        },
+        {
+          "format": 56,
+          "stride": 4,
+          "count": 288,
+          "stream": "0x9039ea35ac"
+        }
+      ],
+      "independent_overlay_verified": false,
+      "native_material_loading_verified": false
+    },
+    {
+      "source_group": 338,
+      "group_mesh_range": [
+        4706,
+        4730
+      ],
+      "mesh": "0x807bec6060",
+      "mesh_identifier": "0x995d91384781e230",
+      "material_binding": "0x807c358680",
+      "material_type": null,
+      "vertex_capacity": 1115,
+      "triangle_capacity": 1598,
+      "fits_vertex_and_index_counts": false,
+      "fits_existing_position_quantization": true,
+      "attributes": [
+        {
+          "format": 66,
+          "stride": 8,
+          "count": 1115,
+          "stream": "0x903abfe638"
+        },
+        {
+          "format": 13,
+          "stride": 8,
+          "count": 1115,
+          "stream": "0x903abfe63e"
+        },
+        {
+          "format": 51,
+          "stride": 8,
+          "count": 1115,
+          "stream": "0x903ac00910"
+        },
+        {
+          "format": 51,
+          "stride": 8,
+          "count": 1115,
+          "stream": "0x903ac00914"
+        },
+        {
+          "format": 23,
+          "stride": 4,
+          "count": 1115,
+          "stream": "0x903ac02be8"
+        },
+        {
+          "format": 70,
+          "stride": 8,
+          "count": 1115,
+          "stream": "0x903ac03d54"
+        },
+        {
+          "format": 56,
+          "stride": 4,
+          "count": 1115,
+          "stream": "0x903ac0602c"
+        }
+      ],
+      "independent_overlay_verified": false,
+      "native_material_loading_verified": false
+    },
+    {
+      "source_group": 340,
+      "group_mesh_range": [
+        4730,
+        4802
+      ],
+      "mesh": "0x807bb70d40",
+      "mesh_identifier": "0x30a21558a22f428a",
+      "material_binding": "0x807c501ba0",
+      "material_type": null,
+      "vertex_capacity": 122,
+      "triangle_capacity": 177,
+      "fits_vertex_and_index_counts": false,
+      "fits_existing_position_quantization": true,
+      "attributes": [
+        {
+          "format": 66,
+          "stride": 8,
+          "count": 122,
+          "stream": "0x903ac3f170"
+        },
+        {
+          "format": 13,
+          "stride": 8,
+          "count": 122,
+          "stream": "0x903ac3f176"
+        },
+        {
+          "format": 51,
+          "stride": 4,
+          "count": 122,
+          "stream": "0x903ac3f540"
+        },
+        {
+          "format": 23,
+          "stride": 4,
+          "count": 122,
+          "stream": "0x903ac3f728"
+        },
+        {
+          "format": 70,
+          "stride": 8,
+          "count": 122,
+          "stream": "0x903ac3f910"
+        },
+        {
+          "format": 56,
+          "stride": 4,
+          "count": 122,
+          "stream": "0x903ac3fce0"
+        }
+      ],
+      "independent_overlay_verified": false,
+      "native_material_loading_verified": false
+    },
+    {
+      "source_group": 342,
+      "group_mesh_range": [
+        4802,
+        5199
+      ],
+      "mesh": "0x807b969540",
+      "mesh_identifier": "0x26d842f641b51a4c",
+      "material_binding": "0x807c2d1830",
+      "material_type": "0x3da",
+      "vertex_capacity": 32281,
+      "triangle_capacity": 48302,
+      "fits_vertex_and_index_counts": true,
+      "fits_existing_position_quantization": true,
+      "attributes": [
+        {
+          "format": 66,
+          "stride": 8,
+          "count": 32281,
+          "stream": "0x903b345b9c"
+        },
+        {
+          "format": 13,
+          "stride": 8,
+          "count": 32281,
+          "stream": "0x903b345ba2"
+        },
+        {
+          "format": 51,
+          "stride": 8,
+          "count": 32281,
+          "stream": "0x903b384c64"
+        },
+        {
+          "format": 51,
+          "stride": 8,
+          "count": 32281,
+          "stream": "0x903b384c68"
+        },
+        {
+          "format": 23,
+          "stride": 4,
+          "count": 32281,
+          "stream": "0x903b3c3d2c"
+        },
+        {
+          "format": 70,
+          "stride": 8,
+          "count": 32281,
+          "stream": "0x903b3e3590"
+        },
+        {
+          "format": 56,
+          "stride": 4,
+          "count": 32281,
+          "stream": "0x903b422658"
+        }
+      ],
+      "independent_overlay_verified": false,
+      "native_material_loading_verified": false
+    },
+    {
+      "source_group": 612,
+      "group_mesh_range": [
+        8542,
+        8572
+      ],
+      "mesh": "0x807bd963b0",
+      "mesh_identifier": "0x3018dc99ee059af",
+      "material_binding": "0x807c445690",
+      "material_type": null,
+      "vertex_capacity": 27625,
+      "triangle_capacity": 33478,
+      "fits_vertex_and_index_counts": true,
+      "fits_existing_position_quantization": false,
+      "attributes": [
+        {
+          "format": 66,
+          "stride": 8,
+          "count": 27625,
+          "stream": "0x90486f5808"
+        },
+        {
+          "format": 13,
+          "stride": 8,
+          "count": 27625,
+          "stream": "0x90486f580e"
+        },
+        {
+          "format": 23,
+          "stride": 4,
+          "count": 27625,
+          "stream": "0x904872b750"
+        },
+        {
+          "format": 51,
+          "stride": 8,
+          "count": 27625,
+          "stream": "0x90487466f4"
+        },
+        {
+          "format": 51,
+          "stride": 8,
+          "count": 27625,
+          "stream": "0x90487466f8"
+        },
+        {
+          "format": 70,
+          "stride": 8,
+          "count": 27625,
+          "stream": "0x904877c63c"
+        },
+        {
+          "format": 56,
+          "stride": 4,
+          "count": 27625,
+          "stream": "0x90487b2584"
+        }
+      ],
+      "independent_overlay_verified": false,
+      "native_material_loading_verified": false
+    },
+    {
+      "source_group": 1119,
+      "group_mesh_range": [
+        15362,
+        15380
+      ],
+      "mesh": "0x803201c8a0",
+      "mesh_identifier": "0x895a5c523f4c6568",
+      "material_binding": "0x80337499a0",
+      "material_type": null,
+      "vertex_capacity": 28383,
+      "triangle_capacity": 34362,
+      "fits_vertex_and_index_counts": true,
+      "fits_existing_position_quantization": false,
+      "attributes": [
+        {
+          "format": 66,
+          "stride": 8,
+          "count": 28383,
+          "stream": "0x9060707f40"
+        },
+        {
+          "format": 13,
+          "stride": 8,
+          "count": 28383,
+          "stream": "0x9060707f46"
+        },
+        {
+          "format": 23,
+          "stride": 4,
+          "count": 28383,
+          "stream": "0x906073f638"
+        },
+        {
+          "format": 51,
+          "stride": 8,
+          "count": 28383,
+          "stream": "0x906075b1b4"
+        },
+        {
+          "format": 51,
+          "stride": 8,
+          "count": 28383,
+          "stream": "0x906075b1b8"
+        },
+        {
+          "format": 70,
+          "stride": 8,
+          "count": 28383,
+          "stream": "0x90607928ac"
+        },
+        {
+          "format": 56,
+          "stride": 4,
+          "count": 28383,
+          "stream": "0x90607c9fa4"
+        }
+      ],
+      "independent_overlay_verified": false,
+      "native_material_loading_verified": false
+    }
+  ],
+  "count_capacity_candidates": [
+    36,
+    38,
+    64,
+    321,
+    342,
+    612,
+    1119
+  ],
+  "count_and_quantization_candidates": [
+    64,
+    321,
+    342
+  ]
+}

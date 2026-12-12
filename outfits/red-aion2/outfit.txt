@@ -1,0 +1,5 @@
+name=AION2 Red
+desc=Red halter top + black pleated skirt, skirt and chest physics
+kind=garment
+chest=0
+order=2

@@ -1,0 +1,180 @@
+{
+  "elf_sha256": "26d2122486465d01b7b7bc1bf85b7a0886e8005898ce8f42f1e17b0099a1ba79",
+  "read_only": true,
+  "evidence": [
+    {
+      "image_va": "0x942fce",
+      "bytes": "e80de0ffff",
+      "instruction": "call 0x940fe0",
+      "evidence": "reserve searches/splits a virtual free span"
+    },
+    {
+      "image_va": "0x94305b",
+      "bytes": "49034728",
+      "instruction": "add rax, qword ptr [r15 + 0x28]",
+      "evidence": "reserve result uses allocation base plus alignment delta"
+    },
+    {
+      "image_va": "0x15ad6b7",
+      "bytes": "e8d45839ff",
+      "instruction": "call 0x942f90",
+      "evidence": "texture preparation reserves VA, separately from page mapping"
+    },
+    {
+      "image_va": "0x15a88ed",
+      "bytes": "440fb73c78",
+      "instruction": "movzx r15d, word ptr [rax + rdi*2]",
+      "evidence": "page commit selects a u16 free physical page ID"
+    },
+    {
+      "image_va": "0x15a8903",
+      "bytes": "4c033dee90ba05",
+      "instruction": "add r15, qword ptr [rip + 0x5ba90ee]",
+      "evidence": "page commit adds the pool's physical base",
+      "rip_target": "0x71519f8"
+    },
+    {
+      "image_va": "0x15a88bb",
+      "bytes": "c6441618d3",
+      "instruction": "mov byte ptr [rsi + rdx + 0x18], 0xd3",
+      "evidence": "map entry protection is the native value0xd3"
+    },
+    {
+      "image_va": "0x15a8b88",
+      "bytes": "890d7a8eba05",
+      "instruction": "mov dword ptr [rip + 0x5ba8e7a], ecx",
+      "evidence": "page commit consumes free IDs",
+      "rip_target": "0x7151a08"
+    },
+    {
+      "image_va": "0x15a8ba7",
+      "bytes": "e824e92300",
+      "instruction": "call 0x17e74d0",
+      "evidence": "page commit submits kernel batch mapping"
+    },
+    {
+      "image_va": "0x15bbb41",
+      "bytes": "e8ea5638ff",
+      "instruction": "call 0x941230",
+      "evidence": "retired virtual allocation is returned through allocator bookkeeping"
+    },
+    {
+      "image_va": "0x15bbc45",
+      "bytes": "49be0000000001000000",
+      "instruction": "movabs r14, 0x100000000",
+      "evidence": "unmap entries have operation1 at offset0x1c"
+    },
+    {
+      "image_va": "0x15bbdcf",
+      "bytes": "fe4c0178",
+      "instruction": "dec byte ptr [rcx + rax + 0x78]",
+      "evidence": "reclaim decrements texture slot reference byte0x78"
+    },
+    {
+      "image_va": "0x15bc064",
+      "bytes": "4589abe80a0000",
+      "instruction": "mov dword ptr [r11 + 0xae8], r13d",
+      "evidence": "reclaim returns physical page IDs to the free count"
+    },
+    {
+      "image_va": "0x15bf8da",
+      "bytes": "e8f17b2200",
+      "instruction": "call 0x17e74d0",
+      "evidence": "resource update submits combined kernel map/unmap entries"
+    },
+    {
+      "image_va": "0x1113ee1",
+      "bytes": "e86a784a00",
+      "instruction": "call 0x15bb750",
+      "evidence": "resource pump caller A"
+    },
+    {
+      "image_va": "0x1114f92",
+      "bytes": "e8b9674a00",
+      "instruction": "call 0x15bb750",
+      "evidence": "resource pump caller B"
+    },
+    {
+      "image_va": "0x15bff05",
+      "bytes": "488d35f47bffff",
+      "instruction": "lea rsi, [rip - 0x840c]",
+      "evidence": "resource update installs a job callback, not an input-thread call",
+      "rip_target": "0x15b7b00"
+    },
+    {
+      "image_va": "0x17e74d0",
+      "bytes": "ff25b22b6900",
+      "instruction": "jmp qword ptr [rip + 0x692bb2]",
+      "evidence": "kernel BatchMap2 import stub",
+      "rip_target": "0x1e7a088"
+    },
+    {
+      "image_va": "0x15bb8c2",
+      "bytes": "e84953ffff",
+      "instruction": "call 0x15b0c10",
+      "evidence": "resource pump synchronizes previous streaming work before its allocator updates"
+    },
+    {
+      "image_va": "0x15b0c49",
+      "bytes": "e8a2678fff",
+      "instruction": "call 0xea73f0",
+      "evidence": "sync drains/completes job group1090"
+    },
+    {
+      "image_va": "0x15b0c5a",
+      "bytes": "e891678fff",
+      "instruction": "call 0xea73f0",
+      "evidence": "sync drains/completes job groupff8"
+    },
+    {
+      "image_va": "0x15b0c6b",
+      "bytes": "e880678fff",
+      "instruction": "call 0xea73f0",
+      "evidence": "sync drains/completes job groupf18"
+    },
+    {
+      "image_va": "0x15b0c7c",
+      "bytes": "e86f678fff",
+      "instruction": "call 0xea73f0",
+      "evidence": "sync drains/completes job groupe20"
+    },
+    {
+      "image_va": "0xea74a2",
+      "bytes": "ff5008",
+      "instruction": "call qword ptr [rax + 8]",
+      "evidence": "job drain may execute pending jobs on the calling thread"
+    },
+    {
+      "image_va": "0xea7500",
+      "bytes": "833902",
+      "instruction": "cmp dword ptr [rcx], 2",
+      "evidence": "job drain checks the completed state2"
+    },
+    {
+      "image_va": "0x15b0ce7",
+      "bytes": "49c7869010000000000000",
+      "instruction": "mov qword ptr [r14 + 0x1090], 0",
+      "evidence": "sync clears completed job group1090"
+    }
+  ],
+  "pool_header_va": "0x71519d0",
+  "resource_root_va": "0x7150f20",
+  "virtual_region": [
+    "0x9000000000",
+    "0xfc00000000"
+  ],
+  "page_bytes": 131072,
+  "capacity_pages": 37568,
+  "batch_map2": {
+    "got_va": "0x1e7a088",
+    "nid": "kBJzF8x4SyE",
+    "flags": 16
+  },
+  "limitations": [
+    "static tracing does not establish a safe calling thread or synchronization interval",
+    "virtual allocation alone does not map physical pages",
+    "native commit updates shared free IDs and does not expose a checked transactional result",
+    "native texture reclaim requires a valid owned texture slot and deferred retirement",
+    "no allocation, mapping, registration or render binding executed by this inspector"
+  ]
+}

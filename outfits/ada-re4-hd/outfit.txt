@@ -1,0 +1,7 @@
+name=Ada RE4
+desc=Red ribbed turtleneck sweater dress, harness, holster and thigh boots (26k vertices). Body hidden under the outfit. Model by Boombeing!? (Sketchfab, CC-BY 4.0)
+kind=garment
+chest=0
+order=4
+hide=8,10,20,22,44,50,64
+show=321

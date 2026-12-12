@@ -1,0 +1,11 @@
+Model Information:
+* title:	Ada Wong (RE4)
+* source:	https://sketchfab.com/3d-models/ada-wong-re4-41e26c3369b343869f1f313d88e07aa0
+* author:	Boombeing!? (https://sketchfab.com/Clockman97)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Ada Wong (RE4)" (https://sketchfab.com/3d-models/ada-wong-re4-41e26c3369b343869f1f313d88e07aa0) by Boombeing!? (https://sketchfab.com/Clockman97) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

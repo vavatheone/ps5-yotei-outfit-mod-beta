@@ -1,0 +1,6 @@
+name=Ada Lunar Qipao
+desc=Red qipao with halter and side slit. Model by aVe-susel (Sketchfab, CC-BY 4.0)
+kind=garment
+chest=0
+order=3
+show=321

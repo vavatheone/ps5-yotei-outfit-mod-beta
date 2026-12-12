@@ -1,0 +1,544 @@
+{
+  "pid": 104,
+  "read_only": true,
+  "clothing_chain_first_six": [
+    {
+      "index": 4282,
+      "mesh": "0x807bbbc950",
+      "vertices": 6060,
+      "triangles": 9264,
+      "shader": "0x807c3aa2e0"
+    },
+    {
+      "index": 4283,
+      "mesh": "0x807bbbcb40",
+      "vertices": 3370,
+      "triangles": 4631,
+      "shader": "0x807c3aa2e0"
+    },
+    {
+      "index": 4284,
+      "mesh": "0x807bbbcd30",
+      "vertices": 1719,
+      "triangles": 1852,
+      "shader": "0x807c3aa2e0"
+    },
+    {
+      "index": 4285,
+      "mesh": "0x807bbbcf20",
+      "vertices": 943,
+      "triangles": 739,
+      "shader": "0x807c3aa2e0"
+    },
+    {
+      "index": 4286,
+      "mesh": "0x807bbbd110",
+      "vertices": 728,
+      "triangles": 443,
+      "shader": "0x807c3aa2e0"
+    },
+    {
+      "index": 4287,
+      "mesh": "0x807bbbd300",
+      "vertices": 472,
+      "triangles": 221,
+      "shader": "0x807c3aa2e0"
+    }
+  ],
+  "clothing_group_mesh_records": [
+    {
+      "index": 4282,
+      "mesh": "0x807bbbc950",
+      "vertices": 6060,
+      "triangles": 9264,
+      "shader": "0x807c3aa2e0"
+    },
+    {
+      "index": 4283,
+      "mesh": "0x807bbbcb40",
+      "vertices": 3370,
+      "triangles": 4631,
+      "shader": "0x807c3aa2e0"
+    },
+    {
+      "index": 4284,
+      "mesh": "0x807bbbcd30",
+      "vertices": 1719,
+      "triangles": 1852,
+      "shader": "0x807c3aa2e0"
+    },
+    {
+      "index": 4285,
+      "mesh": "0x807bbbcf20",
+      "vertices": 943,
+      "triangles": 739,
+      "shader": "0x807c3aa2e0"
+    },
+    {
+      "index": 4286,
+      "mesh": "0x807bbbd110",
+      "vertices": 728,
+      "triangles": 443,
+      "shader": "0x807c3aa2e0"
+    },
+    {
+      "index": 4287,
+      "mesh": "0x807bbbd300",
+      "vertices": 472,
+      "triangles": 221,
+      "shader": "0x807c3aa2e0"
+    },
+    {
+      "index": 4288,
+      "mesh": "0x807bbbd4f0",
+      "vertices": 3949,
+      "triangles": 6483,
+      "shader": "0x807c422b80"
+    },
+    {
+      "index": 4289,
+      "mesh": "0x807bbbd6e0",
+      "vertices": 665,
+      "triangles": 1128,
+      "shader": "0x807c41ae20"
+    },
+    {
+      "index": 4290,
+      "mesh": "0x807bbbd8d0",
+      "vertices": 2133,
+      "triangles": 3277,
+      "shader": "0x807c422b80"
+    },
+    {
+      "index": 4291,
+      "mesh": "0x807bbbdac0",
+      "vertices": 345,
+      "triangles": 580,
+      "shader": "0x807c41ae20"
+    },
+    {
+      "index": 4292,
+      "mesh": "0x807bbbdcb0",
+      "vertices": 1388,
+      "triangles": 1442,
+      "shader": "0x807c422b80"
+    },
+    {
+      "index": 4293,
+      "mesh": "0x807bbbdea0",
+      "vertices": 187,
+      "triangles": 296,
+      "shader": "0x807c41ae20"
+    },
+    {
+      "index": 4294,
+      "mesh": "0x807bbbe090",
+      "vertices": 657,
+      "triangles": 476,
+      "shader": "0x807c422b80"
+    },
+    {
+      "index": 4295,
+      "mesh": "0x807bbbe280",
+      "vertices": 136,
+      "triangles": 150,
+      "shader": "0x807c41ae20"
+    },
+    {
+      "index": 4296,
+      "mesh": "0x807bbbe470",
+      "vertices": 379,
+      "triangles": 241,
+      "shader": "0x807c422b80"
+    },
+    {
+      "index": 4297,
+      "mesh": "0x807bbbe660",
+      "vertices": 125,
+      "triangles": 108,
+      "shader": "0x807c41ae20"
+    },
+    {
+      "index": 4298,
+      "mesh": "0x807bbbe850",
+      "vertices": 186,
+      "triangles": 96,
+      "shader": "0x807c422b80"
+    },
+    {
+      "index": 4299,
+      "mesh": "0x807bbbea40",
+      "vertices": 113,
+      "triangles": 76,
+      "shader": "0x807c41ae20"
+    },
+    {
+      "index": 4300,
+      "mesh": "0x807bbbec30",
+      "vertices": 702,
+      "triangles": 1192,
+      "shader": "0x807c2b3770"
+    },
+    {
+      "index": 4301,
+      "mesh": "0x807bbbee20",
+      "vertices": 380,
+      "triangles": 596,
+      "shader": "0x807c2b3770"
+    },
+    {
+      "index": 4302,
+      "mesh": "0x807bbbf010",
+      "vertices": 171,
+      "triangles": 238,
+      "shader": "0x807c2b3770"
+    },
+    {
+      "index": 4303,
+      "mesh": "0x807bbbf200",
+      "vertices": 78,
+      "triangles": 94,
+      "shader": "0x807c2b3770"
+    },
+    {
+      "index": 4304,
+      "mesh": "0x807bbbf3f0",
+      "vertices": 54,
+      "triangles": 56,
+      "shader": "0x807c2b3770"
+    },
+    {
+      "index": 4305,
+      "mesh": "0x807bbbf5e0",
+      "vertices": 41,
+      "triangles": 28,
+      "shader": "0x807c2b3770"
+    },
+    {
+      "index": 4306,
+      "mesh": "0x807bbbf7d0",
+      "vertices": 3850,
+      "triangles": 6746,
+      "shader": "0x807c2b3770"
+    },
+    {
+      "index": 4307,
+      "mesh": "0x807bbbf9c0",
+      "vertices": 1350,
+      "triangles": 2218,
+      "shader": "0x807c2b3770"
+    },
+    {
+      "index": 4308,
+      "mesh": "0x807bbbfbb0",
+      "vertices": 485,
+      "triangles": 699,
+      "shader": "0x807c2b3770"
+    },
+    {
+      "index": 4309,
+      "mesh": "0x807bbbfda0",
+      "vertices": 226,
+      "triangles": 243,
+      "shader": "0x807c2b3770"
+    },
+    {
+      "index": 4310,
+      "mesh": "0x807bbbff90",
+      "vertices": 184,
+      "triangles": 169,
+      "shader": "0x807c2b3770"
+    },
+    {
+      "index": 4311,
+      "mesh": "0x807bbc0180",
+      "vertices": 126,
+      "triangles": 90,
+      "shader": "0x807c2b3770"
+    },
+    {
+      "index": 4312,
+      "mesh": "0x807bbc0370",
+      "vertices": 4310,
+      "triangles": 7192,
+      "shader": "0x807c4284c0"
+    },
+    {
+      "index": 4313,
+      "mesh": "0x807bbc0560",
+      "vertices": 2963,
+      "triangles": 4865,
+      "shader": "0x807c4284c0"
+    },
+    {
+      "index": 4314,
+      "mesh": "0x807bbc0750",
+      "vertices": 1491,
+      "triangles": 2234,
+      "shader": "0x807c4284c0"
+    },
+    {
+      "index": 4315,
+      "mesh": "0x807bbc0940",
+      "vertices": 1041,
+      "triangles": 1053,
+      "shader": "0x807c4284c0"
+    },
+    {
+      "index": 4316,
+      "mesh": "0x807bbc0b30",
+      "vertices": 804,
+      "triangles": 635,
+      "shader": "0x807c4284c0"
+    },
+    {
+      "index": 4317,
+      "mesh": "0x807bbc0d20",
+      "vertices": 453,
+      "triangles": 314,
+      "shader": "0x807c4284c0"
+    },
+    {
+      "index": 4318,
+      "mesh": "0x807bbc0f10",
+      "vertices": 14261,
+      "triangles": 23519,
+      "shader": "0x807c35c4c0"
+    },
+    {
+      "index": 4319,
+      "mesh": "0x807bbc1100",
+      "vertices": 8128,
+      "triangles": 12327,
+      "shader": "0x807c35c4c0"
+    },
+    {
+      "index": 4320,
+      "mesh": "0x807bbc12f0",
+      "vertices": 4116,
+      "triangles": 5372,
+      "shader": "0x807c35c4c0"
+    },
+    {
+      "index": 4321,
+      "mesh": "0x807bbc14e0",
+      "vertices": 2191,
+      "triangles": 2336,
+      "shader": "0x807c35c4c0"
+    },
+    {
+      "index": 4322,
+      "mesh": "0x807bbc16d0",
+      "vertices": 1528,
+      "triangles": 1420,
+      "shader": "0x807c35c4c0"
+    },
+    {
+      "index": 4323,
+      "mesh": "0x807bbc18c0",
+      "vertices": 863,
+      "triangles": 718,
+      "shader": "0x807c35c4c0"
+    },
+    {
+      "index": 4324,
+      "mesh": "0x807bbc1ab0",
+      "vertices": 6159,
+      "triangles": 9117,
+      "shader": "0x807c3aa2e0"
+    },
+    {
+      "index": 4325,
+      "mesh": "0x807bbc1ca0",
+      "vertices": 3180,
+      "triangles": 3825,
+      "shader": "0x807c3aa2e0"
+    },
+    {
+      "index": 4326,
+      "mesh": "0x807bbc1e90",
+      "vertices": 1027,
+      "triangles": 792,
+      "shader": "0x807c3aa2e0"
+    },
+    {
+      "index": 4327,
+      "mesh": "0x807bbc2080",
+      "vertices": 172,
+      "triangles": 72,
+      "shader": "0x807c3aa2e0"
+    },
+    {
+      "index": 4328,
+      "mesh": "0x807bbc2270",
+      "vertices": 67,
+      "triangles": 23,
+      "shader": "0x807c3aa2e0"
+    },
+    {
+      "index": 4329,
+      "mesh": "0x807bbc2460",
+      "vertices": 2670,
+      "triangles": 3572,
+      "shader": "0x807c42de30"
+    },
+    {
+      "index": 4330,
+      "mesh": "0x807bbc2650",
+      "vertices": 1496,
+      "triangles": 1786,
+      "shader": "0x807c42de30"
+    },
+    {
+      "index": 4331,
+      "mesh": "0x807bbc2840",
+      "vertices": 727,
+      "triangles": 714,
+      "shader": "0x807c42de30"
+    },
+    {
+      "index": 4332,
+      "mesh": "0x807bbc2a30",
+      "vertices": 374,
+      "triangles": 285,
+      "shader": "0x807c42de30"
+    },
+    {
+      "index": 4333,
+      "mesh": "0x807bbc2c20",
+      "vertices": 251,
+      "triangles": 171,
+      "shader": "0x807c42de30"
+    },
+    {
+      "index": 4334,
+      "mesh": "0x807bbc2e10",
+      "vertices": 137,
+      "triangles": 84,
+      "shader": "0x807c42de30"
+    },
+    {
+      "index": 4335,
+      "mesh": "0x807bbc3000",
+      "vertices": 4787,
+      "triangles": 6604,
+      "shader": "0x807c2b3770"
+    },
+    {
+      "index": 4336,
+      "mesh": "0x807bbc31f0",
+      "vertices": 2695,
+      "triangles": 3301,
+      "shader": "0x807c2b3770"
+    },
+    {
+      "index": 4337,
+      "mesh": "0x807bbc33e0",
+      "vertices": 1196,
+      "triangles": 1320,
+      "shader": "0x807c2b3770"
+    },
+    {
+      "index": 4338,
+      "mesh": "0x807bbc35d0",
+      "vertices": 521,
+      "triangles": 526,
+      "shader": "0x807c2b3770"
+    },
+    {
+      "index": 4339,
+      "mesh": "0x807bbc37c0",
+      "vertices": 323,
+      "triangles": 314,
+      "shader": "0x807c2b3770"
+    },
+    {
+      "index": 4340,
+      "mesh": "0x807bbc39b0",
+      "vertices": 167,
+      "triangles": 156,
+      "shader": "0x807c2b3770"
+    }
+  ],
+  "node491_fallback": {
+    "geometry": "0x807bf51990",
+    "triangles": 221,
+    "vertices": 472,
+    "shader_key": "0x9a126470ff5945d7",
+    "positive_weight_joint_ids": [
+      91,
+      92,
+      96,
+      101,
+      102,
+      103,
+      104,
+      105,
+      109,
+      114,
+      115,
+      116
+    ],
+    "weights_sum_255": true,
+    "matching_mesh_records": [
+      {
+        "index": 4287,
+        "mesh": "0x807bbbd300",
+        "vertices": 472,
+        "triangles": 221,
+        "shader": "0x807c3aa2e0"
+      }
+    ],
+    "triangle_table_count": 222,
+    "triangle_table_endpoints": [
+      0,
+      65535
+    ],
+    "triangle_table_is_monotonic": true
+  },
+  "body_chain": [
+    {
+      "mesh": "0x8032b04630",
+      "vertices": 2677,
+      "triangles": 5048
+    },
+    {
+      "mesh": "0x8032b04840",
+      "vertices": 1363,
+      "triangles": 2523
+    },
+    {
+      "mesh": "0x8032b04a50",
+      "vertices": 570,
+      "triangles": 1009
+    },
+    {
+      "mesh": "0x8032b04c60",
+      "vertices": 245,
+      "triangles": 403
+    },
+    {
+      "mesh": "0x8032b04e70",
+      "vertices": 152,
+      "triangles": 240
+    },
+    {
+      "mesh": "0x8032b05080",
+      "vertices": 82,
+      "triangles": 120
+    }
+  ],
+  "body_fallback": {
+    "geometry": "0x803379e170",
+    "vertices": 82,
+    "triangles": 120
+  },
+  "findings": [
+    "node491 vertex/triangle counts exactly match source record4287, the sixth mesh in the chain",
+    "body node31 likewise exactly matches its sixth, lowest-detail mesh",
+    "source group321 contains59 mesh records and multiple materials, not one isolated draw",
+    "fallback geometry second u16 table has triangles+1 monotonic entries spanning0..65535, consistent with a sampling CDF rather than a bone palette",
+    "capacity of the first high-detail mesh does not establish capacity/ownership of fallback or other LODs",
+    "registered texture slot factory at image0x15ac620 is identified by disassembly only; not called"
+  ]
+}

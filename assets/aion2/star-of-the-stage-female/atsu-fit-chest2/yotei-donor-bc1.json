@@ -1,0 +1,55 @@
+{
+  "words": [
+    "0xaa382a00",
+    "0xca900000",
+    "0xffc0ff",
+    "0x905a0fac",
+    "0x0",
+    "0x7000a0",
+    "0x0",
+    "0x0"
+  ],
+  "base_address": "0xaa382a0000",
+  "format": 169,
+  "format_name": "BC1_UNORM",
+  "width": 1024,
+  "height": 1024,
+  "type": 9,
+  "swizzle_mode": 5,
+  "bc_swizzle": 0,
+  "base_mip": 0,
+  "last_mip": 10,
+  "array_base": 0,
+  "depth": 1,
+  "dcc": false,
+  "component_selectors": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "decoded_image": "assets/aion2/star-of-the-stage-female/atsu-fit-chest2/yotei-donor-bc1.png",
+  "tiled_mip0_bytes": 524288,
+  "mip0_offset": 176128,
+  "chain_bytes": 700416,
+  "read_only": true,
+  "component_swizzle_applied": false,
+  "native_mip_diagnostics": [
+    {
+      "level": 1,
+      "mean_absolute_byte_difference_from_box_filtered_mip0": 1.1214345296223958
+    },
+    {
+      "level": 2,
+      "mean_absolute_byte_difference_from_box_filtered_mip0": 1.4150390625
+    },
+    {
+      "level": 4,
+      "mean_absolute_byte_difference_from_box_filtered_mip0": 2.00048828125
+    },
+    {
+      "level": 10,
+      "mean_absolute_byte_difference_from_box_filtered_mip0": 1.0
+    }
+  ]
+}

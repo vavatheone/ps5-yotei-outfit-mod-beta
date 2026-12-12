@@ -1,0 +1,129 @@
+{
+  "status": "offline native-stream candidates, not a loadable/registered garment",
+  "vertices": 1659,
+  "triangles": 2931,
+  "position_offset": [
+    4.719141006469727,
+    0.01752471923828125,
+    128.74322509765625
+  ],
+  "position_scale": 21.590457916259766,
+  "position_normalized_bounds": [
+    [
+      -0.6565141758476516,
+      -0.7148350474562822,
+      -0.9976805932798242
+    ],
+    [
+      0.6565141758476516,
+      0.7148350474562822,
+      0.9976805932798247
+    ]
+  ],
+  "max_position_quantization_error": 0.0003301508895905414,
+  "max_normal_vector_error": 0.0016735241927339384,
+  "max_uv_half_error": 0.0,
+  "positive_tangent_sign_vertices": 5,
+  "negative_tangent_sign_vertices": 1654,
+  "attributes": [
+    {
+      "semantic": "position",
+      "file": "positions.bin",
+      "format": 66,
+      "stride": 8,
+      "byte_offset": 0,
+      "count": 1659
+    },
+    {
+      "semantic": "extra_position_channel_candidate",
+      "file": "positions.bin",
+      "format": 13,
+      "stride": 8,
+      "byte_offset": 6,
+      "count": 1659
+    },
+    {
+      "semantic": "normal",
+      "file": "normal-tangent.bin",
+      "format": 51,
+      "stride": 8,
+      "byte_offset": 0,
+      "count": 1659
+    },
+    {
+      "semantic": "tangent",
+      "file": "normal-tangent.bin",
+      "format": 51,
+      "stride": 8,
+      "byte_offset": 4,
+      "count": 1659
+    },
+    {
+      "semantic": "uv",
+      "file": "uv.bin",
+      "format": 23,
+      "stride": 4,
+      "byte_offset": 0,
+      "count": 1659
+    },
+    {
+      "semantic": "joints",
+      "file": "joints.bin",
+      "format": 70,
+      "stride": 8,
+      "byte_offset": 0,
+      "count": 1659
+    },
+    {
+      "semantic": "weights",
+      "file": "weights.bin",
+      "format": 56,
+      "stride": 4,
+      "byte_offset": 0,
+      "count": 1659
+    }
+  ],
+  "limitations": [
+    "seven-attribute format matches captured material candidate metadata, not a verified shader input contract",
+    "extra position-channel candidate is zero-filled, as observed in the sampled fallback positions",
+    "packed frame high bits are zero; source-derived tangent handedness is exported separately for later validation",
+    "no per-LOD geometry simplification, native draw structure, allocation or registration is created"
+  ],
+  "files": [
+    {
+      "file": "positions.bin",
+      "bytes": 13272,
+      "sha256": "e85ee03851bdc576b25013e3bf6990a31011691046dfad322bc74a092d5aace9"
+    },
+    {
+      "file": "normal-tangent.bin",
+      "bytes": 13272,
+      "sha256": "da6bba8e8fda76f9b2caf8e9c48996a8ba4c8ddf53975ce8c5632c3efde03085"
+    },
+    {
+      "file": "uv.bin",
+      "bytes": 6636,
+      "sha256": "7c64793c84abfa9451fb0f3bbeebd22a22412ba87ecbebf0fef6bb0c0b43235d"
+    },
+    {
+      "file": "joints.bin",
+      "bytes": 13272,
+      "sha256": "2bb88d6e86c57faee3afc29df36e13f588ee2992b1bf862eae9f4f96f49ad079"
+    },
+    {
+      "file": "weights.bin",
+      "bytes": 6636,
+      "sha256": "97987a19d4ceb3cc12c89028b61c956753321afe2557be712973af56ac259232"
+    },
+    {
+      "file": "indices.bin",
+      "bytes": 17586,
+      "sha256": "6ec26acc89f00f233c4fc5fc60ef7505873cbe34cfb4c1147721d34e8e4f87b6"
+    },
+    {
+      "file": "tangent-handedness.i8",
+      "bytes": 1659,
+      "sha256": "25f7454febf2174417956ea755e24df951a4a16fa45d00cdc04d78c39db7969b"
+    }
+  ]
+}

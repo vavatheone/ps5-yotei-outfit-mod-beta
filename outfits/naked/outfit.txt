@@ -1,0 +1,4 @@
+name=Naked
+desc=Atsu's own body, no clothes. Chest size from Settings.
+kind=naked
+order=1

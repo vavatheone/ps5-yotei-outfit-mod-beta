@@ -1,0 +1,247 @@
+{
+  "read_only": true,
+  "elf_sha256": "26d2122486465d01b7b7bc1bf85b7a0886e8005898ce8f42f1e17b0099a1ba79",
+  "material_register_va": "0x15b0790",
+  "material_unregister_va": "0x15b0d10",
+  "material_handle_offset": "0x88",
+  "external_texture_object_offset_in_record": "0x10",
+  "external_srd_offset": "0x18",
+  "external_format_word_offset": "0x40",
+  "evidence": [
+    {
+      "image_va": "0x15b07bc",
+      "bytes": "e84f040000",
+      "instruction": "call 0x15b0c10",
+      "evidence": "material registration synchronizes prior CPU resource jobs"
+    },
+    {
+      "image_va": "0x15b07cd",
+      "bytes": "440fb6681c",
+      "instruction": "movzx r13d, byte ptr [rax + 0x1c]",
+      "evidence": "material bank is selected through its SFx metadata"
+    },
+    {
+      "image_va": "0x15b07f8",
+      "bytes": "664489ab88000000",
+      "instruction": "mov word ptr [rbx + 0x88], r13w",
+      "evidence": "registration assigns its own packed material index"
+    },
+    {
+      "image_va": "0x15b0aaf",
+      "bytes": "488b440710",
+      "instruction": "mov rax, qword ptr [rdi + rax + 0x10]",
+      "evidence": "texture record+0x10 selects the external-object branch"
+    },
+    {
+      "image_va": "0x15b0ab9",
+      "bytes": "488d4818",
+      "instruction": "lea rcx, [rax + 0x18]",
+      "evidence": "external object supplies its native SRD at+0x18"
+    },
+    {
+      "image_va": "0x15b0abd",
+      "bytes": "49894e08",
+      "instruction": "mov qword ptr [r14 + 8], rcx",
+      "evidence": "external SRD pointer is stored in the private material texture record"
+    },
+    {
+      "image_va": "0x15b0ac9",
+      "bytes": "8b4040",
+      "instruction": "mov eax, dword ptr [rax + 0x40]",
+      "evidence": "typed external textures also use packed format/classification at+0x40"
+    },
+    {
+      "image_va": "0x15b0b38",
+      "bytes": "0fb74808",
+      "instruction": "movzx ecx, word ptr [rax + 8]",
+      "evidence": "file-backed branch resolves an existing global texture index"
+    },
+    {
+      "image_va": "0x15b0b40",
+      "bytes": "6642890caa",
+      "instruction": "mov word ptr [rdx + r13*4], cx",
+      "evidence": "file-backed material keeps a separate texture-index reference table"
+    },
+    {
+      "image_va": "0x15b0bad",
+      "bytes": "49894e08",
+      "instruction": "mov qword ptr [r14 + 8], rcx",
+      "evidence": "file-backed SRD pointer is rebound during registration"
+    },
+    {
+      "image_va": "0x15b0d24",
+      "bytes": "e8e7feffff",
+      "instruction": "call 0x15b0c10",
+      "evidence": "material unregister also synchronizes CPU resource jobs"
+    },
+    {
+      "image_va": "0x15b0d6d",
+      "bytes": "66890451",
+      "instruction": "mov word ptr [rcx + rdx*2], ax",
+      "evidence": "unregister returns the material-bank index"
+    },
+    {
+      "image_va": "0x15b0d78",
+      "bytes": "66898388000000",
+      "instruction": "mov word ptr [rbx + 0x88], ax",
+      "evidence": "unregister replaces the material handle with the native sentinel"
+    },
+    {
+      "image_va": "0x15be64f",
+      "bytes": "41804d5b01",
+      "instruction": "or byte ptr [r13 + 0x5b], 1",
+      "evidence": "streaming sets texture flagbit0 before issuing its work"
+    },
+    {
+      "image_va": "0x15be66e",
+      "bytes": "e84da0ffff",
+      "instruction": "call 0x15b86c0",
+      "evidence": "texture flagbit0 is followed by asynchronous request creation"
+    },
+    {
+      "image_va": "0x15ac254",
+      "bytes": "428064335bfe",
+      "instruction": "and byte ptr [rbx + r14 + 0x5b], 0xfe",
+      "evidence": "load-completion path clears texture flagbit0"
+    },
+    {
+      "image_va": "0x15ad9bb",
+      "bytes": "4c012d4e3cba05",
+      "instruction": "add qword ptr [rip + 0x5ba3c4e], r13",
+      "evidence": "retirement credits free-byte budget before physical IDs rejoin the list"
+    },
+    {
+      "image_va": "0x15bc064",
+      "bytes": "4589abe80a0000",
+      "instruction": "mov dword ptr [r11 + 0xae8], r13d",
+      "evidence": "a later stage updates the physical free-ID count"
+    },
+    {
+      "image_va": "0xf886b6",
+      "bytes": "488d0d8f8ec000",
+      "instruction": "lea rcx, [rip + 0xc08e8f]",
+      "evidence": "runtime shader-control enum uses a signed-relative name table"
+    },
+    {
+      "image_va": "0xf8b543",
+      "bytes": "48630481",
+      "instruction": "movsxd rax, dword ptr [rcx + rax*4]",
+      "evidence": "runtime enum formatter reads signed32-bit relative offsets"
+    }
+  ],
+  "runtime_shader_control_enum": {
+    "script_type": "0x1251",
+    "values": [
+      {
+        "value": 0,
+        "name": "HsvShift"
+      },
+      {
+        "value": 1,
+        "name": "AnimStart"
+      },
+      {
+        "value": 2,
+        "name": "RustHitPos"
+      },
+      {
+        "value": 3,
+        "name": "AnimSpeedScale"
+      },
+      {
+        "value": 4,
+        "name": "PupilDilate"
+      },
+      {
+        "value": 5,
+        "name": "SweatLevel"
+      },
+      {
+        "value": 6,
+        "name": "EyeWetLineQuiverLevel"
+      },
+      {
+        "value": 7,
+        "name": "DecalAlpha"
+      },
+      {
+        "value": 8,
+        "name": "HairFillMaskFlavorOverride"
+      },
+      {
+        "value": 9,
+        "name": "StubbleMaskFlavorOverride"
+      },
+      {
+        "value": 10,
+        "name": "Bloodshot"
+      },
+      {
+        "value": 11,
+        "name": "SkinTone"
+      },
+      {
+        "value": 12,
+        "name": "AnimWrinkleRed"
+      },
+      {
+        "value": 13,
+        "name": "AnimWrinkleGreen"
+      },
+      {
+        "value": 14,
+        "name": "AnimWrinkleBlue"
+      },
+      {
+        "value": 15,
+        "name": "AnimWrinkleAlpha"
+      },
+      {
+        "value": 16,
+        "name": "AnimWrinkle1Red"
+      },
+      {
+        "value": 17,
+        "name": "AnimWrinkle1Green"
+      },
+      {
+        "value": 18,
+        "name": "AnimWrinkle1Blue"
+      },
+      {
+        "value": 19,
+        "name": "AnimWrinkle1Alpha"
+      },
+      {
+        "value": 20,
+        "name": "EmissiveColorMult"
+      },
+      {
+        "value": 21,
+        "name": "UvOffset"
+      },
+      {
+        "value": 22,
+        "name": "MaskedWipe"
+      },
+      {
+        "value": 23,
+        "name": "MaskedWipeAlt"
+      }
+    ],
+    "scope": "fixed gameplay shader controls, not arbitrary texture registration"
+  },
+  "findings": [
+    "SFx+b8 and SShader+30 captured arrays pair texture-parameter hashes and32-byte texture records",
+    "a raw SRD pointer with external object0 is replaced by registered file-texture lookup",
+    "the nonzero external-object branch bypasses file-cache lookup and reads object+18/+40",
+    "cloning a shader's existing+88 handle would alias its native material slot",
+    "texture flagbit0 is streaming work state, not an established persistent-residency pin",
+    "byte-budget and free-page-count differences during deferred retirement are legitimate"
+  ],
+  "limitations": [
+    "this static inspector does not execute register/unregister; live round-trip evidence is recorded separately",
+    "full external-object lifetime and native material-instance ownership remain to be verified",
+    "CPU resource synchronization is not a GPU draw-completion fence"
+  ]
+}

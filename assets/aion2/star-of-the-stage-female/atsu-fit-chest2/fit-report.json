@@ -1,0 +1,62 @@
+{
+  "status": "offline proposal only; not applied to console",
+  "item_id": "40100101",
+  "resource": "armor:GF_Flower_01",
+  "material": "Armor_Aniso",
+  "chest_preset": 2,
+  "vertices": 1659,
+  "triangles": 2931,
+  "source_skin_joints": 93,
+  "target_joint_ids": [
+    1,
+    2,
+    3,
+    4,
+    7,
+    9,
+    10,
+    14,
+    16,
+    51,
+    53,
+    54
+  ],
+  "weights_sum_255": true,
+  "max_discarded_skin_weight": 0.014037876443822928,
+  "median_surface_distance": 0.4104437200801182,
+  "max_surface_distance": 7.503491318592257,
+  "z_scale": 0.9866321205728882,
+  "lateral_scale": 1.1912968995749524,
+  "bounds": [
+    [
+      -9.455253152044518,
+      -15.416155541623798,
+      107.20275503925981
+    ],
+    [
+      18.893535935977255,
+      15.451205726869732,
+      150.28368151685032
+    ]
+  ],
+  "clearance": {
+    "clearance_target": 0.3,
+    "initial_inside_vertices": 816,
+    "remaining_inside_vertices": 0,
+    "below_target_vertices": 0,
+    "open_boundary_unclassified_vertices": 312,
+    "minimum_supported_vertex_clearance": 0.2999815667719177,
+    "maximum_clearance_displacement": 4.685472747582186,
+    "note": "Interpolated closest-surface normals on an open torso; not a full collision/animation proof.",
+    "initial_vertex_resolution_maximum_displacement": 4.026727195869861,
+    "inside_supported_face_centres": 0,
+    "open_boundary_unclassified_face_centres": 508,
+    "minimum_supported_face_centre_clearance": 0.29801351665708886
+  },
+  "remaining": [
+    "visual fit and clipping adjustment under animation",
+    "native donor/draw-group selection",
+    "Yotei material/texture conversion and per-garment binding",
+    "reversible native overlay loader"
+  ]
+}

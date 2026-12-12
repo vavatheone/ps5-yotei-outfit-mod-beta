@@ -1,0 +1,5 @@
+newmtl Armor_Aniso
+Kd 1 1 1
+map_Kd basecolor.png
+# Default RGBA dye masks baked in linear colour space.
+# Anisotropic lighting is not reproduced by this basic MTL.

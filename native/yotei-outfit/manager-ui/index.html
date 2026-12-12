@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yotei Outfits</title>
+<style>
+  :root {
+    --bg: #0a0c11; --panel: #12151c; --panel2: #181c25; --line: #262b36;
+    --text: #eef1f6; --dim: #8b93a3; --accent: #d8343a; --accent2: #ff5a5f; --ok: #3ecf8e;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: radial-gradient(1200px 600px at 20% -10%, #2a0f14 0%, var(--bg) 55%);
+    color: var(--text); font: 18px/1.35 "Helvetica Neue", Arial, sans-serif;
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; text-align: left; cursor: pointer; }
+  button:focus { outline: none; }
+  header { display: flex; align-items: center; gap: 24px; padding: 20px 32px 14px; border-bottom: 1px solid var(--line); }
+  .brand { font-weight: 700; letter-spacing: .14em; font-size: 20px; white-space: nowrap; }
+  .brand b { color: var(--accent2); }
+  .tabs { display: flex; gap: 8px; align-items: center; }
+  .tabkey { font-size: 13px; color: var(--dim); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; }
+  .tab { padding: 9px 22px; border-radius: 999px; color: var(--dim); font-weight: 600; border: 2px solid transparent; }
+  .tab.on { color: var(--text); background: var(--panel2); border-color: var(--line); }
+  .status { margin-left: auto; display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .pill { display: flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: var(--panel2);
+    border: 1px solid var(--line); font-weight: 700; font-size: 15px; white-space: nowrap; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #555; }
+  .pill.on .dot { background: var(--ok); box-shadow: 0 0 10px var(--ok); }
+  .msg { color: var(--dim); font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 380px; }
+  .close { padding: 8px 14px; border-radius: 10px; border: 2px solid var(--line); color: var(--dim); font-weight: 700; font-size: 15px; white-space: nowrap; }
+  main { flex: 1; min-height: 0; padding: 22px 32px; }
+  .page { display: none; height: 100%; }
+  .page.on { display: grid; }
+  #outfit { grid-template-columns: minmax(260px, 38%) 1fr; gap: 26px; }
+  .preview { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; min-height: 0; }
+  .preview .img { flex: 1; min-height: 0; background: #000 center / cover no-repeat; position: relative; }
+  .preview .img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 60%, #000c); }
+  .preview .meta { padding: 16px 20px 18px; }
+  .preview h2 { margin: 0 0 4px; font-size: 24px; }
+  .preview p { margin: 0; color: var(--dim); font-size: 15px; }
+  .chips { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip { font-size: 13px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--dim); }
+  .list { display: flex; flex-direction: column; gap: 10px; min-height: 0; overflow: auto; padding: 4px; }
+  .section { color: var(--dim); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; margin: 6px 4px 2px; }
+  .row { display: flex; align-items: center; gap: 16px; width: 100%; padding: 16px 18px; border-radius: 12px; background: var(--panel); border: 2px solid var(--line); }
+  .row .radio { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--dim); flex: none; }
+  .row.sel .radio { border-color: var(--accent2); background: radial-gradient(var(--accent2) 45%, transparent 50%); }
+  .row .t { flex: 1; min-width: 0; }
+  .row .n { font-weight: 700; font-size: 19px; }
+  .row .d { color: var(--dim); font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tag { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 6px; background: #2a1215; color: var(--accent2); letter-spacing: .06em; }
+  .tag[hidden] { display: none; }
+  button:focus.row, button:focus.opt, button:focus.tab, button:focus.close, .row.hl {
+    border-color: var(--accent2); box-shadow: 0 0 0 3px #ff5a5f33;
+  }
+  .switch { width: 58px; height: 32px; border-radius: 999px; background: #2b303b; position: relative; flex: none; }
+  .switch::after { content: ""; position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 50%; background: #cfd4de; }
+  .switch.on { background: var(--accent); }
+  .switch.on::after { left: 30px; background: #fff; }
+  #settings { grid-template-columns: 1fr 1fr; gap: 22px; align-content: start; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+  .card h3 { margin: 0 0 6px; font-size: 19px; }
+  .card p { margin: 0 0 14px; color: var(--dim); font-size: 14px; }
+  .seg { display: flex; gap: 8px; }
+  .seg .opt { flex: 1; text-align: center; padding: 14px 8px; border-radius: 10px; border: 2px solid var(--line); background: var(--panel2); font-weight: 700; }
+  .seg .opt.sel { background: #2a1215; border-color: var(--accent); color: #fff; }
+  .keys, .kv { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; font-size: 15px; }
+  .keys span:nth-child(odd) { font-weight: 700; white-space: nowrap; }
+  .keys span:nth-child(even), .kv span:nth-child(odd) { color: var(--dim); }
+  footer { display: flex; gap: 26px; justify-content: flex-end; padding: 12px 32px 16px; color: var(--dim); font-size: 15px; border-top: 1px solid var(--line); }
+  .k { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; padding: 0 6px; border-radius: 50%; border: 2px solid var(--dim); margin-right: 8px; font-size: 13px; color: var(--text); }
+  .k.sq { border-radius: 5px; }
+  .k.sh { border-radius: 6px; font-weight: 700; }
+  #toast { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); padding: 14px 22px; border-radius: 12px;
+    background: #1d2230; border: 1px solid var(--accent2); font-size: 17px; box-shadow: 0 12px 40px #000a; }
+  #toast[hidden] { display: none; }
+  .ico { width: 30px; height: 30px; vertical-align: middle; flex: none; }
+  .d .ico { width: 22px; height: 22px; margin: -3px 1px 0; }
+  .keys .ico { width: 28px; height: 28px; }
+  .ico[src*="/l1."], .ico[src*="/r1."] { width: 38px; height: 38px; }
+  .d .ico[src*="/l1."], .d .ico[src*="/r1."] { width: 26px; height: 26px; }
+  footer > span { display: inline-flex; align-items: center; gap: 6px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">YŌTEI <b>OUTFITS</b></div>
+  <div class="tabs">
+    <img class="ico" src="/ui/icons/l1.svg" alt="L1">
+    <button class="tab on" id="tab-outfit" data-tab="outfit">Outfit</button>
+    <button class="tab" id="tab-settings" data-tab="settings">Settings</button>
+    <img class="ico" src="/ui/icons/r1.svg" alt="R1">
+  </div>
+  <div class="status">
+    <div class="msg" id="msg">Connecting…</div>
+    <div class="pill" id="pill"><span class="dot"></span><span id="pilltext">OFF</span></div>
+    
+  </div>
+</header>
+<main>
+  <section class="page on" id="outfit">
+    <div class="preview">
+      <div class="img" id="pimg"></div>
+      <div class="meta"><h2 id="pname">—</h2><p id="pdesc"></p><div class="chips" id="pchips"></div></div>
+    </div>
+    <div class="list" id="list">
+      <button class="row" id="toggle"><div class="t"><div class="n" id="toggleText">Outfit off</div>
+        <div class="d"><img class="ico" src="/ui/icons/r3.svg" alt="R3">+<img class="ico" src="/ui/icons/dpad-left.svg" alt="D-pad Left"> in game · <img class="ico" src="/ui/icons/cross.svg" alt="Cross"> here</div></div><div class="switch" id="toggleSwitch"></div></button>
+      <div class="section">Outfits</div>
+      <div id="outfits" style="display:flex;flex-direction:column;gap:10px"></div>
+    </div>
+  </section>
+  <section class="page" id="settings">
+    <div class="card">
+      <h3>Chest size</h3>
+      <p>Used with the naked look. Outfits fitted to one size use that size while worn.</p>
+      <div class="seg">
+        <button class="opt" data-chest="0">Default</button>
+        <button class="opt" data-chest="1">Medium</button>
+        <button class="opt" data-chest="2">Large</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Auto re-apply</h3>
+      <p>Put the outfit back automatically after cutscenes, deaths, respawns and loading.</p>
+      <button class="row" id="auto"><div class="t"><div class="n" id="autoText">On</div>
+        <div class="d">Off: the outfit stays off until R3 + D-pad Left</div></div><div class="switch" id="autoSwitch"></div></button>
+    </div>
+    <div class="card">
+      <h3>Controls</h3>
+      <div class="keys">
+        <span><img class="ico" src="/ui/icons/r3.svg" alt="R3"> + <img class="ico" src="/ui/icons/l1.svg" alt="L1"></span><span>Open this menu</span>
+        <span><img class="ico" src="/ui/icons/r3.svg" alt="R3"> + <img class="ico" src="/ui/icons/dpad-left.svg" alt="D-pad Left"></span><span>Outfit on / off</span>
+        <span><img class="ico" src="/ui/icons/dpad.svg" alt="D-pad"></span><span>Move the cursor</span>
+        <span><img class="ico" src="/ui/icons/cross.svg" alt="Cross"></span><span>Select</span>
+        <span><img class="ico" src="/ui/icons/l1.svg" alt="L1"> <img class="ico" src="/ui/icons/r1.svg" alt="R1"></span><span>Switch tabs</span>
+        <span><img class="ico" src="/ui/icons/circle.svg" alt="Circle"></span><span>Back / close</span>
+      </div>
+    </div>
+    <div class="card"><h3>Status</h3><div class="kv" id="kv"></div></div>
+  </section>
+</main>
+<div id="toast" hidden>The browser kept old pages, so it can't close itself.<br>Press <b>Options → Close</b> once (or the <b>PS button</b>); after that ○ closes the menu.</div>
+<footer>
+  <span><img class="ico" src="/ui/icons/cross.svg" alt="Cross">Select</span>
+  <span><img class="ico" src="/ui/icons/l1.svg" alt="L1"><img class="ico" src="/ui/icons/r1.svg" alt="R1">Tabs</span>
+  <span><img class="ico" src="/ui/icons/circle.svg" alt="Circle">Close</span>
+</footer>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const PS = /PlayStation (?:4|5)\b/i.test(navigator.userAgent);
+  const CHEST = ['Default', 'Medium', 'Large'];
+  let state = null, tab = 'outfit', shown = null, outfitIds = '';
+
+  async function api(path) {
+    try { const r = await fetch(path, { cache: 'no-store' }); if (r.ok) { state = await r.json(); render(); } }
+    catch (e) { $('msg').textContent = 'Manager not reachable'; }
+  }
+  const set = q => api('/api/set?' + q);
+  const toggle = () => state && set('enabled=' + (state.enabled ? 0 : 1));
+
+  function buildOutfits() {
+    const ids = state.outfits.map(o => o.id).join(',');
+    if (ids === outfitIds) return;
+    outfitIds = ids;
+    const box = $('outfits'); box.innerHTML = '';
+    state.outfits.forEach(o => {
+      const b = document.createElement('button');
+      b.className = 'row'; b.dataset.id = o.id;
+      b.innerHTML = '<div class="radio"></div><div class="t"><div class="n"></div><div class="d"></div></div><span class="tag" hidden>SELECTED</span>';
+      b.querySelector('.n').textContent = o.name;
+      b.querySelector('.d').textContent = o.desc || '';
+      b.addEventListener('click', () => set('outfit=' + encodeURIComponent(o.id) + (state.enabled ? '' : '&enabled=1')));
+      b.addEventListener('focus', () => { shown = o.id; renderPreview(); });
+      box.appendChild(b);
+    });
+  }
+  function render() {
+    if (!state) return;
+    buildOutfits();
+    const on = !!state.enabled;
+    $('pill').classList.toggle('on', on);
+    $('pilltext').textContent = on ? (state.equipped ? 'ON · WORN' : 'ON') : 'OFF';
+    $('msg').textContent = state.message || '';
+    $('toggleText').textContent = on ? 'Outfit on' : 'Outfit off';
+    $('toggleSwitch').classList.toggle('on', on);
+    document.querySelectorAll('#outfits .row').forEach(b => {
+      const sel = b.dataset.id === state.outfit;
+      b.classList.toggle('sel', sel);
+      b.querySelector('.tag').hidden = !sel;
+    });
+    document.querySelectorAll('.opt').forEach(b => b.classList.toggle('sel', +b.dataset.chest === state.chest));
+    $('autoText').textContent = state.auto ? 'On' : 'Off';
+    $('autoSwitch').classList.toggle('on', !!state.auto);
+    const worn = state.outfits.find(o => o.id === state.outfit);
+    const kv = [
+      ['Game', state.game ? (state.attached ? 'Connected' : 'Starting…') : 'Not running'],
+      ['Outfit', worn ? worn.name : state.outfit],
+      ['State', on ? (state.equipped ? 'Worn' : (state.busy ? 'Putting on…' : 'On')) : 'Off'],
+      ['Chest now', CHEST[state.chest_active] || state.chest_active],
+      ['Cutscene', state.event ? 'Yes (waiting)' : 'No'],
+    ];
+    $('kv').innerHTML = '';
+    kv.forEach(([k, v]) => { const a = document.createElement('span'); a.textContent = k; const b = document.createElement('span'); b.textContent = v; $('kv').append(a, b); });
+    renderPreview();
+  }
+  function renderPreview() {
+    if (!state) return;
+    const o = state.outfits.find(x => x.id === shown) || state.outfits.find(x => x.id === state.outfit) || state.outfits[0];
+    if (!o) return;
+    const url = `url("/preview/${o.id}")`;
+    if ($('pimg').dataset.id !== o.id) { $('pimg').style.backgroundImage = url; $('pimg').dataset.id = o.id; }
+    $('pname').textContent = o.name;
+    $('pdesc').textContent = o.desc || '';
+    const chips = [];
+    if (o.kind === 'garment') chips.push('3D outfit', 'Physics', 'Fitted chest: Large');
+    if (o.kind === 'naked') chips.push('Chest: ' + (CHEST[state.chest] || ''));
+    if (state.outfit === o.id) chips.push('Selected');
+    $('pchips').innerHTML = '';
+    chips.forEach(c => { const s = document.createElement('span'); s.className = 'chip'; s.textContent = c; $('pchips').appendChild(s); });
+  }
+  function setTab(t) {
+    tab = t;
+    document.querySelectorAll('.tab').forEach(el => el.classList.toggle('on', el.dataset.tab === t));
+    document.querySelectorAll('.page').forEach(el => el.classList.toggle('on', el.id === t));
+    const first = t === 'outfit' ? $('toggle') : document.querySelector('.opt.sel') || document.querySelector('.opt');
+    try { first.focus({ preventScroll: true }); } catch (e) { first.focus(); }
+  }
+  const log = m => { try { fetch('/api/log?m=' + encodeURIComponent(m), { cache: 'no-store' }); } catch (_) {} };
+  const close = () => {
+    log('close requested history=' + history.length);
+    try { window.close(); } catch (e) {}
+    /* The PS5 popup ignores window.close(): tell the player how to leave. */
+    setTimeout(() => { const t = $('toast'); t.hidden = false; clearTimeout(t._h); t._h = setTimeout(() => t.hidden = true, 3500); }, 250);
+  };
+
+
+  document.querySelectorAll('.tab').forEach(el => el.addEventListener('click', () => setTab(el.dataset.tab)));
+  $('toggle').addEventListener('click', toggle);
+  $('auto').addEventListener('click', () => state && set('auto=' + (state.auto ? 0 : 1)));
+  document.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => set('chest=' + b.dataset.chest)));
+  $('toggle').addEventListener('focus', () => { shown = null; renderPreview(); });
+
+  /* PS5 browser: the D-pad moves the native cursor between buttons and ✕
+   * clicks under it. Keep the highlight on whatever the cursor is over. */
+  document.addEventListener('mouseover', e => {
+    const b = e.target.closest('button');
+    if (b && document.activeElement !== b) { try { b.focus({ preventScroll: true }); } catch (_) { b.focus(); } }
+  });
+
+  /* PS5 browser: L1 = F5 + Back, R1 = F6 + Forward, ○ = Escape + Back.
+   * WebKit only lets a page close itself while it has a single history
+   * entry, so no history entries are added (as PLDMGR): the keys pick the
+   * meaning, and ○ on the Outfit tab closes the popup. */
+  let lastKey = '', lastKeyAt = 0, loadedAt = Date.now();
+  log('page loaded history=' + history.length);
+  const back = () => { if (tab === 'settings') setTab('outfit'); else close(); };
+  window.addEventListener('keydown', e => { lastKey = e.key; lastKeyAt = Date.now(); }, true);
+  let escHandled = false, escPending = 0;
+  const escape = () => {                               /* ○ keydown */
+    if (tab === 'settings') { setTab('outfit'); escHandled = true; return; }
+    /* close from the Back navigation that follows (where PLDMGR closes);
+     * fall back to closing here if no navigation arrives */
+    clearTimeout(escPending); escPending = setTimeout(() => { escPending = 0; close(); }, 450);
+  };
+  window.addEventListener('popstate', () => {
+    if (Date.now() - loadedAt < 1500) return;          /* WebKit's onload popstate */
+    const recent = Date.now() - lastKeyAt < 600;
+    if (recent && (lastKey === 'F5' || lastKey === 'F6')) return;   /* L1/R1: tab keys handled */
+    if (recent && lastKey === 'Escape') {
+      if (escHandled) { escHandled = false; return; }
+      clearTimeout(escPending); escPending = 0; close(); return;
+    }
+    back();
+  });
+
+  /* Desktop testing: arrows move focus between buttons. */
+  function navigate(dir) {
+    const items = Array.from(document.querySelectorAll('button')).filter(b => b.getClientRects().length);
+    const cur = document.activeElement; if (!items.includes(cur)) { items[0] && items[0].focus(); return; }
+    const r = cur.getBoundingClientRect(), h = dir === 'left' || dir === 'right', sign = dir === 'left' || dir === 'up' ? -1 : 1;
+    let best = null, score = Infinity;
+    for (const it of items) {
+      if (it === cur) continue;
+      const b = it.getBoundingClientRect();
+      const dx = (b.left + b.right - r.left - r.right) / 2, dy = (b.top + b.bottom - r.top - r.bottom) / 2;
+      const fwd = (h ? dx : dy) * sign; if (fwd < 4) continue;
+      const s = fwd + Math.abs(h ? dy : dx) * 3; if (s < score) { score = s; best = it; }
+    }
+    best && best.focus();
+  }
+  window.addEventListener('keydown', e => {
+    const dir = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' }[e.key];
+    if (dir && !PS) { e.preventDefault(); navigate(dir); }
+    else if (e.key === 'Escape') { if (PS) escape(); else back(); }
+    else if (e.key === 'F5') { e.preventDefault(); setTab('outfit'); }     /* L1 on PS5 */
+    else if (e.key === 'F6') { e.preventDefault(); setTab('settings'); }   /* R1 on PS5 */
+    else if (e.key === 's' || e.key === 'Square') toggle();
+  });
+
+  /* Square comes through the Gamepad API on PS5; on other browsers also
+   * handle L1/R1 and Circle there. */
+  const prev = {};
+  function poll() {
+    const pads = navigator.getGamepads ? Array.from(navigator.getGamepads()).filter(p => p && p.connected) : [];
+    const pad = pads[0];
+    if (pad) {
+      const edge = (i, fn) => { const now = !!(pad.buttons[i] && pad.buttons[i].pressed); if (now && !prev[i]) fn(); prev[i] = now; };
+      edge(2, toggle);
+      if (!PS) { edge(1, close); edge(4, () => setTab('outfit')); edge(5, () => setTab('settings')); }
+    }
+    requestAnimationFrame(poll);
+  }
+  requestAnimationFrame(poll);
+  api('/api/state').then(() => setTab('outfit'));
+  setInterval(() => api('/api/state'), 1000);
+})();
+</script>
+</body>
+</html>

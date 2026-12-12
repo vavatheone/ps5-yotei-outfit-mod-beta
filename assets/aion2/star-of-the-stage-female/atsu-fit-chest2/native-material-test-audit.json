@@ -1,0 +1,98 @@
+{
+  "verified": true,
+  "source_sha256": "044bfa621bc8753a1fe61283a6b8128db34a5329d4287a6916102fa18aaa2585",
+  "runtime_image_fnv64": "132a6aa57ddcd09f",
+  "private_descriptors": [
+    {
+      "texture": "basecolor-bc1",
+      "historical_texture_address": "0xb499f33000",
+      "format": "BC1_UNORM",
+      "width": 1024,
+      "height": 1024,
+      "mips": 11,
+      "component_selectors": [
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "texture": "normal-bc5",
+      "historical_texture_address": "0xb499fde000",
+      "format": "BC5_UNORM",
+      "width": 1024,
+      "height": 1024,
+      "mips": 11,
+      "component_selectors": [
+        4,
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "texture": "occlusion-bc4",
+      "historical_texture_address": "0xb49a134000",
+      "format": "BC4_UNORM",
+      "width": 1024,
+      "height": 1024,
+      "mips": 11,
+      "component_selectors": [
+        4,
+        4,
+        4,
+        1
+      ]
+    },
+    {
+      "texture": "roughness-bc4",
+      "historical_texture_address": "0xb49a1df000",
+      "format": "BC4_UNORM",
+      "width": 1024,
+      "height": 1024,
+      "mips": 11,
+      "component_selectors": [
+        4,
+        4,
+        4,
+        1
+      ]
+    },
+    {
+      "texture": "metalness-bc4",
+      "historical_texture_address": "0xb49a28a000",
+      "format": "BC4_UNORM",
+      "width": 1024,
+      "height": 1024,
+      "mips": 11,
+      "component_selectors": [
+        4,
+        4,
+        4,
+        1
+      ]
+    }
+  ],
+  "registry_published": false,
+  "draw_bound": false,
+  "allocation_released": true,
+  "update_window": 150,
+  "limitations": [
+    "descriptor byte/layout checks and CPU readback do not prove GPU sampling/rendering",
+    "listed addresses belong to an already released diagnostic allocation"
+  ],
+  "material_round_trip": {
+    "verified": true,
+    "handle": "0x6f2d",
+    "source_handle": "0x6692",
+    "bank": 1,
+    "free_before": 4316,
+    "free_after": 4316,
+    "external_records": 5,
+    "external_slots": 3,
+    "actor_bound": false,
+    "registered_remaining": false
+  },
+  "upload_verification_stage": "before private material fixture construction in unused image padding"
+}

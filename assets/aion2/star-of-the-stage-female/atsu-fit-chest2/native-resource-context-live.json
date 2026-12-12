@@ -1,0 +1,1 @@
+{"pid":104,"start_sec":1796572229,"start_usec":115398,"calls":602,"first_tid":101655,"last_tid":101655,"tid_switches":0,"overlaps":0,"bad_context":0,"nonempty_jobs":0,"unexpected_refs":0,"job_counts":[0,0,0,0],"parent_refs":[1,1,1],"free_pages":1386,"callsite_restored":true,"allocations_attempted":false}
