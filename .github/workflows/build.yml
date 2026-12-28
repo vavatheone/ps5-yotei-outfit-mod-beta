@@ -28,6 +28,18 @@ jobs:
             exit $rc
           }
 
+      - name: Packet relocation self-tests
+        run: |
+          for spec in \
+            "red-aion2|assets/aion2/outfit-red-top-chic-skirt/native-private-mesh-combo.bin|0xb23e826588f5e992" \
+            "ada-lunar-qipao|assets/ada/lunar-qipao/out/native-private-mesh-combo.bin|0x1ff95ef789bd558a" \
+            "ada-re4-hd|assets/ada/re4/out/native-private-mesh-combo.bin|0x0f861b8c05dc313a"; do
+            IFS='|' read -r id path hash <<<"$spec"
+            cc -O2 -Wall -Wextra -Werror -I native/yotei-outfit -DOUTFIT_SLOT_COMBO=1 -DSLOT_PACKET_HASH="$hash" \
+              native/yotei-outfit/test_mesh_private_packet.c -o "/tmp/test-packet-$id"
+            "/tmp/test-packet-$id" "$path"
+          done
+
       - name: Package
         run: |
           cd dist/console
