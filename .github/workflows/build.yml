@@ -20,7 +20,12 @@ jobs:
           llvm-config --version
 
       - name: Build outfit manager and outfit payloads
-        run: bash scripts/build.sh
+        run: |
+          bash scripts/build.sh || {
+            rc=$?
+            for f in dist/build-*.log; do echo "=== $f"; cat "$f"; done
+            exit $rc
+          }
 
       - name: Package
         run: |
