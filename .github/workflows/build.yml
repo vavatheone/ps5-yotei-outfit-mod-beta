@@ -40,6 +40,20 @@ jobs:
             "/tmp/test-packet-$id" "$path"
           done
 
+      - name: Build PS5 reboot helper
+        run: |
+          mkdir -p dist
+          toolchain/ps5-payload-sdk/ps5-payload-sdk/bin/prospero-clang -O2 -Wall -Wextra -Werror \
+            tools/ps5-reboot.c -o dist/ps5-reboot.elf -lSceSystemService
+          ls -l dist/ps5-reboot.elf
+
+      - name: Upload reboot helper
+        uses: actions/upload-artifact@v4
+        with:
+          name: ps5-reboot
+          path: dist/ps5-reboot.elf
+          if-no-files-found: error
+
       - name: Package
         run: |
           cd dist/console
