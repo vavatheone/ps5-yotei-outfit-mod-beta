@@ -1,0 +1,38 @@
+name: Build console payloads
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install LLVM toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang lld llvm zip
+          clang --version
+          llvm-config --version
+
+      - name: Build outfit manager and outfit payloads
+        run: bash scripts/build.sh
+
+      - name: Package
+        run: |
+          cd dist/console
+          find . -type f -print0 | sort -z | xargs -0 sha256sum > ../SHA256SUMS.txt
+          cd ..
+          zip -r yotei-outfit-console.zip console SHA256SUMS.txt
+          unzip -l yotei-outfit-console.zip
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: yotei-outfit-console
+          path: dist/yotei-outfit-console.zip
+          if-no-files-found: error
