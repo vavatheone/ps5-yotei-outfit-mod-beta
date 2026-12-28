@@ -110,22 +110,44 @@ static int mesh_geometry_replay_main(pid_t pid,uint64_t base) {
     }
     /* Native gear/scene changes can replace the hero within the same process.
      * Retarget only CPU bookkeeping and fresh actor baselines; retain GPU bytes. */
-    uint64_t meshes=0,source_mesh=0,shader=0,fx=0,private_fx=0,table=0,slot[2];uint32_t slots=0;
+    uint64_t meshes=0,source_mesh=0,shader=0,fx=0,private_fx=0,table=0,slot[2]={0,0};uint32_t slots=0;
     uint16_t private_handle=0,source_handle=0;
-    if (rd(pid,model.model_source+0xc0,&meshes,8) || rd(pid,meshes+(uint64_t)4282*8,&source_mesh,8) ||
-        rd(pid,source_mesh+0x10,&shader,8) || shader!=pool.material.source_shader || rd(pid,shader+0x28,&fx,8) ||
-        fx!=pool.material.source_fx || rd(pid,pool.address+MATERIAL_FIXTURE_OFFSET+0x28,&private_fx,8) || private_fx!=fx ||
-        rd(pid,shader+0x88,&source_handle,2) || source_handle==0xffff || source_handle==pool.material.handle ||
-        rd(pid,pool.address+MATERIAL_FIXTURE_OFFSET+0x88,&private_handle,2) || private_handle!=pool.material.handle ||
-        rd(pid,pool.root+0x120,&slots,4) || private_handle>=slots || rd(pid,pool.root+0x118,&table,8) ||
-        rd(pid,table+(uint64_t)private_handle*16,slot,sizeof(slot)) ||
-        slot[0]!=pool.address+MATERIAL_FIXTURE_OFFSET+0x300 || slot[1]!=9) goto done;
+    {
+        const int r_meshes=rd(pid,model.model_source+0xc0,&meshes,8);
+        const int r_source_mesh=!r_meshes && rd(pid,meshes+(uint64_t)4282*8,&source_mesh,8);
+        const int r_shader=!r_source_mesh && rd(pid,source_mesh+0x10,&shader,8);
+        const int r_fx=!r_shader && rd(pid,shader+0x28,&fx,8);
+        const int r_pfx=!r_fx && rd(pid,pool.address+MATERIAL_FIXTURE_OFFSET+0x28,&private_fx,8);
+        const int r_sh=!r_pfx && rd(pid,shader+0x88,&source_handle,2);
+        const int r_ph=!r_sh && rd(pid,pool.address+MATERIAL_FIXTURE_OFFSET+0x88,&private_handle,2);
+        const int r_slots=!r_ph && rd(pid,pool.root+0x120,&slots,4);
+        const int r_table=!r_slots && rd(pid,pool.root+0x118,&table,8);
+        const int r_slot=!r_table && private_handle<slots && rd(pid,table+(uint64_t)private_handle*16,slot,sizeof(slot));
+        const int slot_ok=r_slot && slot[0]==pool.address+MATERIAL_FIXTURE_OFFSET+0x300 && slot[1]==9;
+        if (r_meshes || r_source_mesh || r_shader || r_fx || r_pfx || r_sh || r_ph || r_slots || r_table || !r_slot || !slot_ok ||
+            shader!=pool.material.source_shader || fx!=pool.material.source_fx || private_fx!=fx ||
+            source_handle==0xffff || source_handle==pool.material.handle || private_handle!=pool.material.handle) {
+            printf("GEOMETRY replay retarget detail: rd meshes=%d source_mesh=%d shader=%d fx=%d pfx=%d sh=%d ph=%d slots=%d table=%d slot=%d slot_ok=%d; "
+                   "source_mesh=%#lx shader=%#lx want_shader=%#lx fx=%#lx want_fx=%#lx private_fx=%#lx source_handle=%#x private_handle=%#x want_handle=%#x slots=%u slot0=%#lx slot1=%lu\n",
+                   r_meshes,r_source_mesh,r_shader,r_fx,r_pfx,r_sh,r_ph,r_slots,r_table,r_slot,slot_ok,
+                   (unsigned long)source_mesh,(unsigned long)shader,(unsigned long)pool.material.source_shader,
+                   (unsigned long)fx,(unsigned long)pool.material.source_fx,(unsigned long)private_fx,
+                   (unsigned)source_handle,(unsigned)private_handle,(unsigned)pool.material.handle,(unsigned)slots,
+                   (unsigned long)slot[0],(unsigned long)slot[1]);
+            fflush(stdout);goto done;
+        }
+    }
     pool.material.hero=model.model_hero;pool.material.mesh_set=model.model_mesh;pool.material.source_mesh=source_mesh;
     pool.material.source_handle=source_handle;
     const uint64_t material_address=RESOURCE_POOL_STATE+offsetof(struct resource_pool_memory,material);
     if (wr(pid,material_address+offsetof(struct resource_material_test,hero),&pool.material.hero,24) ||
-        wr(pid,material_address+offsetof(struct resource_material_test,source_handle),&pool.material.source_handle,4) ||
-        actor_binding_stage(pid,&session,control.get_tid,control.allowed_tid)) goto done;
+        wr(pid,material_address+offsetof(struct resource_material_test,source_handle),&pool.material.source_handle,4)) {
+        puts("GEOMETRY replay retarget: pool material metadata write failed");fflush(stdout);goto done;
+    }
+    stage="actor binding staging";
+    if (actor_binding_stage(pid,&session,control.get_tid,control.allowed_tid)) {
+        puts("GEOMETRY replay actor binding staging failed");fflush(stdout);goto done;
+    }
     printf("GEOMETRY replay resolved current-hero=%#lx after countdown\n",(unsigned long)model.model_hero);fflush(stdout);
     actor_log(pid,"geometry-replay",pool.material.handle,"retained-material-verified");
     if (resource_trace_identity(pid,&session)) goto done;
