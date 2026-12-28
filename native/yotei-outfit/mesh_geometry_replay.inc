@@ -155,31 +155,38 @@ static int mesh_geometry_replay_main(pid_t pid,uint64_t base) {
                    (unsigned long)slot[0],(unsigned long)slot[1]);
             fflush(stdout);goto done;
         }
-        if (shader!=pool.material.source_shader) {
-            /* The shader header copied into the private fixture carries the
-             * source material's constant-block pointer at +0x50. The old source
-             * object is gone after a hero rebuild, so adopt the new source's
-             * equivalent constant block (verified by the slot layer's 15/15
-             * UV-transform signature). */
-            uint64_t old_const=0,new_const=0; uint8_t constant_block[16]={0}; float c0=0,c3=0;
-            int const_ok=0;
-            if (!rd(pid,pool.address+MATERIAL_FIXTURE_OFFSET+0x50,&old_const,8) &&
-                !rd(pid,shader+0x50,&new_const,8) && new_const &&
-                !rd(pid,new_const,constant_block,sizeof(constant_block))) {
-                memcpy(&c0,constant_block,4); memcpy(&c3,constant_block+12,4);
-                if (c0==15.0f && c3==15.0f) const_ok=1;
+        {
+            uint64_t old_const=0,new_const=0; uint8_t private_block[16]={0},constant_block[16]={0};
+            float pc0=0,pc3=0,c0=0,c3=0;
+            int private_const_ok=0,const_ok=0;
+            if (!rd(pid,pool.address+MATERIAL_FIXTURE_OFFSET+0x50,&old_const,8) && old_const &&
+                !rd(pid,old_const,private_block,sizeof(private_block))) {
+                memcpy(&pc0,private_block,4); memcpy(&pc3,private_block+12,4);
+                if (pc0==15.0f && pc3==15.0f) private_const_ok=1;
             }
-            if (!const_ok) {
-                printf("GEOMETRY replay retarget: source material constant block unusable (old=%#lx new=%#lx c0=%g c3=%g)\n",
-                    (unsigned long)old_const,(unsigned long)new_const,(double)c0,(double)c3);fflush(stdout);goto done;
+            if (shader!=pool.material.source_shader || !private_const_ok) {
+                if (!rd(pid,shader+0x50,&new_const,8) && new_const &&
+                    !rd(pid,new_const,constant_block,sizeof(constant_block))) {
+                    memcpy(&c0,constant_block,4); memcpy(&c3,constant_block+12,4);
+                    if (c0==15.0f && c3==15.0f) const_ok=1;
+                }
+                if (!const_ok) {
+                    printf("GEOMETRY replay retarget: source material constant block unusable (old=%#lx new=%#lx private=%g/%g source=%g/%g)\n",
+                        (unsigned long)old_const,(unsigned long)new_const,(double)pc0,(double)pc3,(double)c0,(double)c3);fflush(stdout);goto done;
+                }
+                if (new_const!=old_const && wr(pid,pool.address+MATERIAL_FIXTURE_OFFSET+0x50,&new_const,8)) {
+                    puts("GEOMETRY replay retarget: private material constant pointer write failed");fflush(stdout);goto done;
+                }
+                if (shader!=pool.material.source_shader) {
+                    printf("GEOMETRY replay retargeted source material shader %#lx -> %#lx (fx %#lx shared)\n",
+                        (unsigned long)pool.material.source_shader,(unsigned long)shader,(unsigned long)fx);fflush(stdout);
+                    pool.material.source_shader=shader;
+                }
+                if (new_const!=old_const) {
+                    printf("GEOMETRY replay retargeted private material constants %#lx -> %#lx\n",
+                        (unsigned long)old_const,(unsigned long)new_const);fflush(stdout);
+                }
             }
-            if (wr(pid,pool.address+MATERIAL_FIXTURE_OFFSET+0x50,&new_const,8)) {
-                puts("GEOMETRY replay retarget: private material constant pointer write failed");fflush(stdout);goto done;
-            }
-            printf("GEOMETRY replay retargeted source material shader %#lx -> %#lx (fx %#lx shared; constants %#lx -> %#lx)\n",
-                (unsigned long)pool.material.source_shader,(unsigned long)shader,(unsigned long)fx,
-                (unsigned long)old_const,(unsigned long)new_const);fflush(stdout);
-            pool.material.source_shader=shader;
         }
     }
     pool.material.hero=model.model_hero;pool.material.mesh_set=model.model_mesh;pool.material.source_mesh=source_mesh;
