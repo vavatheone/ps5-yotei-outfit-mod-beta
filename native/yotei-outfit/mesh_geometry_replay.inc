@@ -86,14 +86,28 @@ static int mesh_geometry_replay_main(pid_t pid,uint64_t base) {
         (unsigned long)pool.address,pool.material.handle,OUTFIT_EQUIP_COUNTDOWN);fflush(stdout);
     if (OUTFIT_EQUIP_COUNTDOWN) sleep(OUTFIT_EQUIP_COUNTDOWN);
     stage="post-countdown actor preflight";
-    if (resource_trace_identity(pid,&session) || rd(pid,ACTOR_BINDING_STATE,&actor,sizeof(actor)) ||
-        actor.magic!=ACTOR_BINDING_MAGIC || actor.request || actor.bound ||
-        rd(pid,OUTFIT_CONTROL_STATE,&control,sizeof(control)) || control.magic!=OUTFIT_CONTROL_MAGIC || control.base!=base || control.command ||
-        rd(pid,RESOURCE_POOL_STATE,&pool,sizeof(pool)) || pool.magic!=RESOURCE_POOL_MAGIC || pool.request ||
-        pool.owned_pages!=64 || pool.mapped_pages!=64 || pool.address!=retained_address || !pool.material.registered ||
-        pool.material.handle!=retained_handle || pool.get_tid!=control.get_tid || pool.expected_tid!=control.allowed_tid ||
-        model_configure(pid,base,&model,0) ||
-        control.model_hero!=model.model_hero || control.model_mesh!=model.model_mesh) goto done;
+    {
+        const int bad_identity=resource_trace_identity(pid,&session);
+        const int bad_actor_rd=rd(pid,ACTOR_BINDING_STATE,&actor,sizeof(actor));
+        const int bad_control_rd=rd(pid,OUTFIT_CONTROL_STATE,&control,sizeof(control));
+        const int bad_pool_rd=rd(pid,RESOURCE_POOL_STATE,&pool,sizeof(pool));
+        const int bad_model=model_configure(pid,base,&model,0);
+        if (bad_identity || bad_actor_rd || actor.magic!=ACTOR_BINDING_MAGIC || actor.request || actor.bound ||
+            bad_control_rd || control.magic!=OUTFIT_CONTROL_MAGIC || control.base!=base || control.command ||
+            bad_pool_rd || pool.magic!=RESOURCE_POOL_MAGIC || pool.request ||
+            pool.owned_pages!=64 || pool.mapped_pages!=64 || pool.address!=retained_address || !pool.material.registered ||
+            pool.material.handle!=retained_handle || pool.get_tid!=control.get_tid || pool.expected_tid!=control.allowed_tid ||
+            bad_model || control.model_hero!=model.model_hero || control.model_mesh!=model.model_mesh) {
+            printf("GEOMETRY replay post-countdown detail: identity=%d actor_rd=%d actor(magic=%d req=%u bound=%u) control_rd=%d control(magic=%d base=%d cmd=%u hero=%#lx mesh=%#lx get_tid=%#lx allowed=%#lx) pool_rd=%d pool(magic=%d req=%u pages=%u/%u addr=%#lx was=%#lx reg=%u handle=%#x was=%#x get_tid=%#lx exp_tid=%#lx) model=%d live(hero=%#lx mesh=%#lx)\n",
+                bad_identity,bad_actor_rd,actor.magic==ACTOR_BINDING_MAGIC,(unsigned)actor.request,(unsigned)actor.bound,
+                bad_control_rd,control.magic==OUTFIT_CONTROL_MAGIC,control.base==base,(unsigned)control.command,
+                (unsigned long)control.model_hero,(unsigned long)control.model_mesh,(unsigned long)control.get_tid,(unsigned long)control.allowed_tid,
+                bad_pool_rd,pool.magic==RESOURCE_POOL_MAGIC,(unsigned)pool.request,(unsigned)pool.owned_pages,(unsigned)pool.mapped_pages,
+                (unsigned long)pool.address,(unsigned long)retained_address,pool.material.registered,pool.material.handle,(unsigned)retained_handle,
+                (unsigned long)pool.get_tid,(unsigned long)pool.expected_tid,bad_model,(unsigned long)model.model_hero,(unsigned long)model.model_mesh);
+            fflush(stdout);goto done;
+        }
+    }
     /* Native gear/scene changes can replace the hero within the same process.
      * Retarget only CPU bookkeeping and fresh actor baselines; retain GPU bytes. */
     uint64_t meshes=0,source_mesh=0,shader=0,fx=0,private_fx=0,table=0,slot[2];uint32_t slots=0;
