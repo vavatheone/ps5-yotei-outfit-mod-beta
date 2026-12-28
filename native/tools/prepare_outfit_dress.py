@@ -220,6 +220,7 @@ def main():
     ap.add_argument("--texture-size", type=int, default=1024)
     ap.add_argument("--skip-textures", action="store_true")
     ap.add_argument("--extra", action="store_true", help="large outfit: streams/physics in the borrowed donor arena (build with OUTFIT_COMBO_EXTRA=1)")
+    ap.add_argument("--pool", action="store_true", help="large outfit that fits the private pool: streams at 0x500000, physics ring at 0x5b1000 (build with OUTFIT_COMBO_POOL=1)")
     ap.add_argument("--preview-only", action="store_true", help="write dress-fit.npz only (no budget checks)")
     a = ap.parse_args(); a.out.mkdir(parents=True, exist_ok=True)
     combo.pack_direction = safe_pack(combo.pack_direction)
@@ -572,9 +573,13 @@ def main():
         np.savez_compressed(a.out/"dress-fit.npz", positions=positions.astype(np.float32), triangles=faces.astype(np.int32),
                             uv=uv.astype(np.float32), top_count=len(tQ)); print("preview only:", len(positions), "verts"); return
     global VERTEX_BUDGET, STREAM_BUDGET
+    if a.extra and a.pool: raise ValueError("--extra and --pool are mutually exclusive")
     if a.extra:
         VERTEX_BUDGET, STREAM_BUDGET = 28672, 0x180000
         combo.STREAM_BASE, combo.STREAM_LIMIT = 0x40000000, 0x40000000+0x180000
+    elif a.pool:
+        VERTEX_BUDGET, STREAM_BUDGET = 25600, 0x48000
+        combo.STREAM_BASE, combo.STREAM_LIMIT = 0x500000, 0x548000
     if len(positions) > VERTEX_BUDGET: raise ValueError(f"{len(positions)} vertices exceed the physics buffer ({VERTEX_BUDGET})")
     lo, hi = positions.min(0)-a.bounds_margin, positions.max(0)+a.bounds_margin
     offset = (lo+hi)/2; scale = float(((hi-lo)/2).max()+0.05)

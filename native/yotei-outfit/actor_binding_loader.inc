@@ -118,6 +118,42 @@ static int actor_binding_detach_client(pid_t pid,const struct resource_trace_ses
         (state->bound && (actor_binding_command(pid,session,2,state,"detach-restore") || state->bound))) return 1;
     return wr(pid,RESOURCE_POOL_STATE+offsetof(struct resource_pool_memory,get_tid),&state->get_tid,8);
 }
+/* Read-only watchdog for the active equip program: every binding row that was
+ * switched to the private shader, and the renderer's cached material handle,
+ * must still be intact. A gear/scene refresh can rebuild either one without
+ * raising the native appearance event. Returns nonzero when re-apply is needed. */
+__attribute__((unused)) static int actor_binding_lost(pid_t pid,const struct actor_binding_state *s) {
+    if (!s->bound) return 0;
+    if (!s->matches || s->matches>ACTOR_BINDING_MAX) return 1;
+    struct actor_binding_saved saved[ACTOR_BINDING_MAX];
+    if (rd(pid,s->saved,saved,(size_t)s->matches*sizeof(*saved))) return 1;
+    uint64_t manager=0,entries=0,definition=0,mesh_set=0,auxiliary=0;
+    uint32_t bindings=0;
+    if (rd(pid,s->hero+0x2d8,&manager,8) || manager!=s->manager ||
+        rd(pid,manager+0x70,&entries,8) || entries!=s->entries ||
+        rd(pid,manager+0x48,&definition,8) || definition!=s->definition ||
+        rd(pid,definition+8,&bindings,4) || bindings!=s->binding_count ||
+        rd(pid,s->hero+0x480,&mesh_set,8) || mesh_set!=s->mesh_set ||
+        rd(pid,mesh_set+0x28,&auxiliary,8) || auxiliary!=s->auxiliary) return 1;
+    uint32_t private_handle=0; uint64_t cache=0;
+    if (s->direct_cache) {
+        uint64_t reference=0;
+        if (rd(pid,RESOURCE_POOL_STATE+offsetof(struct resource_pool_memory,material)+offsetof(struct resource_material_test,handle),&private_handle,4) ||
+            rd(pid,s->manager+0x30,&reference,8) || !reference || rd(pid,reference+0x18,&cache,8) || !cache) return 1;
+    }
+    for (unsigned i=0;i<s->matches;i++) {
+        if (saved[i].index>=s->binding_count) return 1;
+        const uint64_t entry=s->entries+(uint64_t)saved[i].index*32,definition_word=saved[i].words[0];
+        uint64_t current_definition=0,current_shader=0;
+        if (rd(pid,entry,&current_definition,8) || rd(pid,entry+8,&current_shader,8) ||
+            current_definition!=definition_word || current_shader!=s->private_shader) return 1;
+        if (s->direct_cache) {
+            uint16_t handle=0;
+            if (rd(pid,cache+(uint64_t)(saved[i].index/4)*64+0x30+(saved[i].index%4)*2,&handle,2) || handle!=(uint16_t)private_handle) return 1;
+        }
+    }
+    return 0;
+}
 static int actor_binding_fixture_test(pid_t pid,uint64_t base,const struct resource_trace_session *session,
                                     struct resource_pool_memory *pool,struct actor_binding_state *state) {
     if (!garment_upload_owned(pid,session,pool->address) || !pool->material.registered ||

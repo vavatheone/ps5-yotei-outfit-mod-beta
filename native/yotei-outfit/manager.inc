@@ -152,7 +152,9 @@ static void *mgr_child_reader(void *opaque) {
             line[used] = 0; used = 0;
             if (!line[0]) continue;
             if (!strncmp(line, "EQUIP ", 6) && strstr(line, " active;")) mgr_child.equipped = 1;
-            if (strstr(line, "incomplete") || strstr(line, "refused")) {
+            else if (!strncmp(line, "EQUIP ", 6) && mgr_child.kind == MGR_CHILD_EQUIP)
+                snprintf(mgr_child.last, sizeof(mgr_child.last), "%s", line);
+            if (strstr(line, "incomplete") || strstr(line, "refused") || strstr(line, "unavailable")) {
                 mgr_child.failed = 1; snprintf(mgr_child.last, sizeof(mgr_child.last), "%s", line); }
             if (strstr(line, "preflight")) mgr_child.preflight = 1;
             if (strstr(line, "hero changed") || strstr(line, "slots replaced")) mgr_child.hero_changed = 1;
@@ -278,8 +280,9 @@ static void mgr_open_ui(void) {
 
 /* ---------- reconcile loop (called every ~50 ms from the watcher) ---------- */
 static struct {
-    uint64_t hero, hero_since, event_seen, next_action, spa_sync_at, fail_until, stop_at, external_hero;
+    uint64_t hero, hero_since, event_seen, next_action, spa_sync_at, fail_until, stop_at, external_hero, last_removal;
     int switch_held, spa_held, stop_sent, stop_sent_by_user, failures, need_detach, spa_seen;
+    unsigned removals;
     unsigned cand[16], cand_normal[16], ncand, trial, spa_attempt;
     uint8_t keep[160], keepval[160];   /* gear groups the game refuses to toggle: left as they are in the spa look */
     pid_t pid;
@@ -289,6 +292,7 @@ static void mgr_toggle(void) {
     pthread_mutex_lock(&mgr.lock); mgr.enabled = !mgr.enabled; mgr.revision++; const int on = mgr.enabled;
     mgr_save(); pthread_mutex_unlock(&mgr.lock);
     mgr_run.failures = 0; mgr_run.fail_until = 0; mgr_run.next_action = 0;
+    mgr_run.removals = 0; mgr_run.last_removal = 0;
     printf("MANAGER outfit %s (R3 + D-pad Left)\n", on ? "ON" : "OFF");
 }
 /* Ask whichever equip program holds the garment (ours, or one left by an
@@ -351,6 +355,7 @@ static void manager_tick(pid_t pid, uint64_t base, int attached) {
     /* child finished: classify */
     if (mgr_child.done) {
         mgr_child.done = 0; (void)unlink(MGR_EQUIP_STOP);
+        uint64_t retry_delay = 800;
         /* Our equip program has exited: a clean exit removes the marker, so
          * one left behind (e.g. "hero changed" after a teleport) is stale. */
         if (mgr_garment_owner(pid)) { (void)unlink(OUTFIT_GARMENT_ACTIVE); puts("MANAGER cleared the marker left by the exited equip program"); }
@@ -366,7 +371,24 @@ static void manager_tick(pid_t pid, uint64_t base, int attached) {
                 mgr_message("Outfit removed by the game; auto re-apply is off (R3 + D-pad Left to put it back)");
                 mgr_run.next_action = now + 1500; return;
             }
-            mgr_message("Outfit removed by the game (cutscene/respawn); will re-apply");
+            if (enabled && !mgr_run.stop_sent_by_user) {
+                /* Keep a burst of game-side removals from burning a new mesh
+                 * generation and six handles every second. */
+                if (mgr_run.last_removal && now >= mgr_run.last_removal && now - mgr_run.last_removal < 12000 &&
+                    mgr_run.removals < 8) mgr_run.removals++;
+                else mgr_run.removals = 1;
+                mgr_run.last_removal = now;
+                if (mgr_run.removals >= 3) {
+                    retry_delay = 4000ull * (uint64_t)(mgr_run.removals - 2);
+                    if (retry_delay > 12000) retry_delay = 12000;
+                }
+                char text[240];
+                snprintf(text, sizeof(text), "Outfit removed by the game (%.130s); will re-apply", mgr_child.last[0] ? mgr_child.last : "cutscene/respawn");
+                mgr_message(text);
+            } else {
+                mgr_run.removals = 0;
+                mgr_message("Outfit removed by the game (cutscene/respawn); will re-apply");
+            }
         }
         else if (mgr_child.failed) {
             mgr_run.failures++;
@@ -376,7 +398,7 @@ static void manager_tick(pid_t pid, uint64_t base, int attached) {
             char text[240]; snprintf(text, sizeof(text), "Equip failed (%d): %.150s", mgr_run.failures, mgr_child.last);
             mgr_message(text);
         }
-        mgr_run.next_action = now + 800;
+        mgr_run.next_action = now + retry_delay;
     }
     const int external = !mgr_child.running && mgr_garment_owner(pid);
     if (mgr_run.stop_sent && !mgr_child.running) {
@@ -590,6 +612,7 @@ static void mgr_handle(int fd) {
         mgr.revision++; mgr_save();
         pthread_mutex_unlock(&mgr.lock);
         mgr_run.failures = 0; mgr_run.fail_until = 0; mgr_run.next_action = 0;
+        mgr_run.removals = 0; mgr_run.last_removal = 0;
         const size_t size = mgr_state_json(body, sizeof(body)); mgr_send(fd, "200 OK", "application/json", body, size); return;
     }
     if (!strcmp(target, "/api/log") && query) {          /* UI diagnostics */

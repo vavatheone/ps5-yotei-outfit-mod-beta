@@ -3,6 +3,7 @@
 #include "mesh_private_packet.h"
 #if OUTFIT_COMBO_EXTRA
 static int slot_combo_streams_early(pid_t pid);
+static int slot_combo_streams_intact(pid_t pid);
 #endif
 extern const uint8_t mesh_cpu_blob_start[],mesh_cpu_blob_end[];
 #if OUTFIT_MESH_REGISTER_TEST
@@ -318,7 +319,38 @@ static int mesh_geometry_fixture_test(pid_t pid,uint64_t base,const struct resou
     printf("EQUIP physics %s\n",physics?"running (skirt + cups springs)":"unavailable");fflush(stdout);
     unsigned phys_errors=0;
 #endif
+#if OUTFIT_COMBO_EXTRA
+    unsigned watchdog_ticks=0;
+#endif
+    stage="garment active watch";
     for (;;) {
+        /* A gear/LOD refresh can hide group 321, replace the six mesh slots or
+         * refresh the renderer bindings without raising the native appearance
+         * event. Keep the garment published; otherwise exit cleanly and let the
+         * manager start a fresh equip pass. */
+        uint32_t native_now=0; const int native_read=rd(pid,base+0x50927c0,&native_now,4);
+#if OUTFIT_COMBO_EXTRA
+        if (!donor_guard_ok(pid)) {
+            printf("EQUIP donor arena lost (reason %u); re-applying\n",(unsigned)donor_guard_reason());fflush(stdout);break; }
+        if (++watchdog_ticks%10==0) {
+            if (!slot_combo_streams_intact(pid)) { puts("EQUIP donor arena stream bytes were overwritten; re-applying");fflush(stdout);break; }
+            if (!donor_guard_records_live(pid)) { puts("EQUIP donor arena mesh records moved; re-applying");fflush(stdout);break; }
+        }
+#endif
+        if (!native_read && !native_now) {
+            uint64_t group_word=0;
+            if (rd(pid,j.local+40,&group_word,8)) { puts("EQUIP garment group state unreadable; re-applying");fflush(stdout);break; }
+            if ((group_word>>1)&1) {
+                puts("EQUIP garment group was hidden by the game; showing it again");fflush(stdout);
+                if (mesh_geometry_group(pid,session,&rpc,state_address,j.local,0)) {
+                    puts("EQUIP garment group could not be shown again; re-applying");fflush(stdout);break; }
+            }
+            int entries_changed=0;
+            for (unsigned i=0;i<6;i++) { uint64_t cur=0;
+                if (rd(pid,j.entries+(uint64_t)(4282+i)*32,&cur,8) || cur!=j.replacement[i]) { entries_changed=1; break; } }
+            if (entries_changed) { puts("EQUIP garment slot table changed by the game; re-applying");fflush(stdout);break; }
+            if (actor_binding_lost(pid,actor)) { puts("EQUIP actor shader bindings changed by the game; re-applying");fflush(stdout);break; }
+        }
 #if OUTFIT_SLOT_COMBO && OUTFIT_SLOT_PHYSICS
         if (physics && phys_errors<50) {
             struct timespec t0,t1;clock_gettime(CLOCK_MONOTONIC,&t0);

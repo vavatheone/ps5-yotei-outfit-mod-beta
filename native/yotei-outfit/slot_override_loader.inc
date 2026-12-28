@@ -28,6 +28,9 @@ struct slot_variant { const char *name; uint8_t streams; uint8_t tile1; struct s
 #ifndef OUTFIT_SLOT_PHYSICS
 #define OUTFIT_SLOT_PHYSICS 0
 #endif
+#ifndef OUTFIT_COMBO_POOL
+#define OUTFIT_COMBO_POOL 0
+#endif
 #if OUTFIT_SLOT_COMBO && !defined(OUTFIT_SLOT_VARIANTS)
 /* Red top + Chic Black and White skirt: streams/textures/alpha come from the
  * combo blobs (written in slot_prepare), so the variant leaves streams alone. */
@@ -148,6 +151,12 @@ static int slot_combo_part(pid_t pid,uint64_t address,const uint8_t *data,size_t
 #define SLOT_EXTRA_STREAMS_MAX UINT64_C(0x180000)
 #define SLOT_EXTRA_PHYS UINT64_C(0x180000)
 #define SLOT_EXTRA_PHYS_STRIDE UINT64_C(0x38000)   /* 28672 vertices; six buffers end at 0x2d0000 */
+/* Pool-resident outfits (OUTFIT_COMBO_POOL): no donor arena. Streams start at
+ * 0x500000 (0x48000 max, ending before the body-jiggle buffers); the physics
+ * ring lives in the free tail 0x5b1000..0x600000 (25600 vertices at 8 B). */
+#define SLOT_POOL_STREAMS_MAX UINT64_C(0x48000)
+#define SLOT_POOL_PHYS_OFFSET UINT64_C(0x5b1000)
+#define SLOT_POOL_PHYS_STRIDE UINT64_C(0xc800)
 static uint64_t slot_streams_address(uint64_t pool_address) {
     return OUTFIT_COMBO_EXTRA ? mesh_private_extra_base : pool_address+SLOT_COMBO_STREAMS_OFFSET;
 }
@@ -160,7 +169,8 @@ static int slot_combo_write(pid_t pid,uint64_t pool_address) {
     const size_t streams=(size_t)(slot_combo_streams_end-slot_combo_streams_start);
     if (OUTFIT_COMBO_EXTRA && (!mesh_private_extra_base || mesh_private_extra_bytes<SLOT_EXTRA_PHYS+6*SLOT_EXTRA_PHYS_STRIDE)) {
         puts("SLOT combo: second block missing");return 1; }
-    if (!streams || streams>(OUTFIT_COMBO_EXTRA?SLOT_EXTRA_STREAMS_MAX:0x100000) || (streams&4095) ||
+    const uint64_t stream_limit=OUTFIT_COMBO_EXTRA?SLOT_EXTRA_STREAMS_MAX:OUTFIT_COMBO_POOL?SLOT_POOL_STREAMS_MAX:0x100000;
+    if (!streams || streams>stream_limit || (streams&4095) ||
         (uint64_t)(slot_combo_textures_end-slot_combo_textures_start)!=SLOT_COMBO_TEXTURES_BYTES ||
         (uint64_t)(slot_combo_alpha_end-slot_combo_alpha_start)!=PRIVATE_ALPHA_BYTES) { puts("SLOT combo blob sizes refused");return 1; }
     if (OUTFIT_COMBO_EXTRA && !donor_guard_ok(pid)) return 1;
@@ -168,6 +178,21 @@ static int slot_combo_write(pid_t pid,uint64_t pool_address) {
            slot_combo_part(pid,pool_address+SLOT_COMBO_TEXTURES_OFFSET,slot_combo_textures_start,SLOT_COMBO_TEXTURES_BYTES,"atlas textures") ||
            slot_combo_part(pid,pool_address+PRIVATE_ALPHA_OFFSET,slot_combo_alpha_start,PRIVATE_ALPHA_BYTES,"atlas alpha");
 }
+#if OUTFIT_COMBO_EXTRA
+static int slot_combo_streams_intact(pid_t pid) {
+    const size_t size=(size_t)(slot_combo_streams_end-slot_combo_streams_start);
+    if (!mesh_private_extra_base || !size) return 0;
+    static uint8_t check[0x10000];
+    for (size_t off=0;off<size;) {
+        const size_t n=size-off>sizeof(check)?sizeof(check):size-off;
+        if (kernel_proc_copyout(pid,(intptr_t)(mesh_private_extra_base+off),check,n) &&
+            slot_rd(pid,mesh_private_extra_base+off,check,n)) return 0;
+        if (memcmp(check,slot_combo_streams_start+off,n)) return 0;
+        off+=n;
+    }
+    return 1;
+}
+#endif
 #endif
 #if OUTFIT_SLOT_COMBO && OUTFIT_SLOT_PHYSICS
 /* Spring "physics" for the combined garment. Yotei does not simulate imported
@@ -190,12 +215,19 @@ static struct {
  * ~30 fps, so a three-deep ring could rewrite a buffer an in-flight frame
  * still reads (black flicker). Buffers 3..5 live in the free 0x575000.. */
 #define SLOT_RING 6u
+_Static_assert(SLOT_POOL_PHYS_OFFSET+SLOT_RING*SLOT_POOL_PHYS_STRIDE<=UINT64_C(0x600000),"pool physics ring precedes material fixture");
+_Static_assert((SLOT_POOL_PHYS_STRIDE&(UINT64_C(0x100)-1))==0,"pool physics buffers are 256-byte aligned");
+_Static_assert(SLOT_COMBO_STREAMS_OFFSET+SLOT_POOL_STREAMS_MAX<=UINT64_C(0x548000),"pool streams precede body-jiggle buffers");
 static uint64_t slot_phys_buffer(unsigned k) {
     return k<3 ? SLOT_PHYS_BUFFERS_OFFSET+(uint64_t)k*SLOT_PHYS_BUFFER_STRIDE : UINT64_C(0x575000)+(uint64_t)(k-3)*SLOT_PHYS_BUFFER_STRIDE;
 }
+static uint64_t slot_phys_stride(void) {
+    return OUTFIT_COMBO_EXTRA ? SLOT_EXTRA_PHYS_STRIDE : OUTFIT_COMBO_POOL ? SLOT_POOL_PHYS_STRIDE : SLOT_PHYS_BUFFER_STRIDE;
+}
 static uint64_t slot_phys_address(uint64_t pool_address,unsigned k) {
-    return OUTFIT_COMBO_EXTRA ? mesh_private_extra_base+SLOT_EXTRA_PHYS+(uint64_t)k*SLOT_EXTRA_PHYS_STRIDE
-                              : pool_address+slot_phys_buffer(k);
+    if (OUTFIT_COMBO_EXTRA) return mesh_private_extra_base+SLOT_EXTRA_PHYS+(uint64_t)k*SLOT_EXTRA_PHYS_STRIDE;
+    if (OUTFIT_COMBO_POOL) return pool_address+SLOT_POOL_PHYS_OFFSET+(uint64_t)k*SLOT_POOL_PHYS_STRIDE;
+    return pool_address+slot_phys_buffer(k);
 }
 static void slot_phys_records(const uint64_t records[6]) { memcpy(slot_phys.records,records,sizeof(slot_phys.records));slot_phys.flip=1; }
 /* Point the six live LOD records' position attribute (+0xd0) and its fmt13
@@ -222,7 +254,7 @@ static int slot_phys_init(void) {
     slot_phys.skirt_top=-1e9f;
     for (uint32_t v=slot_phys.top_count;v<slot_phys.n;v++) { float z;memcpy(&z,slot_phys.verts+(size_t)v*16+8,4);if (z>slot_phys.skirt_top) slot_phys.skirt_top=z; }slot_phys.stream_bytes=(size_t)slot_phys.n*8;
     if (slot_phys.stream_bytes>(size_t)(slot_combo_streams_end-slot_combo_streams_start) ||
-        slot_phys.stream_bytes>(OUTFIT_COMBO_EXTRA?SLOT_EXTRA_PHYS_STRIDE:SLOT_PHYS_BUFFER_STRIDE)) return 1;
+        slot_phys.stream_bytes>(size_t)slot_phys_stride()) return 1;
     slot_phys.cup_lo=slot_phys.top_count;slot_phys.cup_hi=0;
     for (uint32_t v=0;v<slot_phys.top_count;v++) {
         const uint8_t *r=slot_phys.verts+(size_t)v*16+12;

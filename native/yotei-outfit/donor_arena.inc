@@ -3,7 +3,7 @@
 #ifndef DONOR_GROUP
 #define DONOR_GROUP 321
 #endif
-struct donor_arena { uint64_t lo,hi,id,first_mesh,first_idx; unsigned meshes,valid; };
+struct donor_arena { uint64_t lo,hi,id,first_mesh,first_idx,rec[6],idx[6]; unsigned meshes,valid; };
 static int donor_arena_find(pid_t pid,const struct outfit_control *state,unsigned group,struct donor_arena *arena) {
     memset(arena,0,sizeof(*arena));
     uint64_t array=0; uint32_t count=0; uint8_t g[0x68];
@@ -20,6 +20,7 @@ static int donor_arena_find(pid_t pid,const struct outfit_control *state,unsigne
         if (!nattr || nattr>16 || !skeleton_cpu_pointer(attrs) || rd(pid,attrs,attr,(size_t)nattr*24) || !indices) return 1;
         if (arena->id && arena->id!=id) return 1;
         arena->id=id; if (!arena->first_mesh) { arena->first_mesh=mesh; arena->first_idx=indices; }
+        if (m-range[0]<6) { arena->rec[m-range[0]]=mesh; arena->idx[m-range[0]]=indices; }
         uint64_t a=indices,b=indices+(uint64_t)nidx*2;
         for (unsigned k=0;k<nattr;k++) { if (attr[k].pointer<a) a=attr[k].pointer; if (attr[k].pointer+(uint64_t)attr[k].stride*attr[k].count>b) b=attr[k].pointer+(uint64_t)attr[k].stride*attr[k].count; }
         if (a<lo) lo=a; if (b>hi) hi=b; total+=b-a; arena->meshes++;
@@ -47,7 +48,7 @@ static int donor_prot_same(pid_t pid,uint64_t page,int want) {
     for (unsigned k=0;k<4;k++) { if (kernel_get_vmem_protection(pid,(intptr_t)page,0x4000)==want) return 1; usleep(2000); }
     return 0;
 }
-static struct { int armed,lost,seen_shown; uint64_t lo,hi,mesh,idx,effective; unsigned bit; int prot_lo,prot_hi; } donor_guard;
+static struct { int armed,lost,seen_shown; uint64_t lo,hi,mesh,idx,id,rec[6],idx_lod[6],effective; unsigned bit,meshes,why; int prot_lo,prot_hi; } donor_guard;
 __attribute__((unused)) static int donor_guard_arm(pid_t pid,const struct outfit_control *state,const struct donor_arena *a) {
     memset(&donor_guard,0,sizeof(donor_guard));
     int plo=-1,phi=-1;
@@ -58,6 +59,8 @@ __attribute__((unused)) static int donor_guard_arm(pid_t pid,const struct outfit
     }
     if (plo==-1 || phi==-1 || !(plo&2) || !(phi&2)) { printf("DONOR guard: arena not mapped writable (%#x/%#x)\n",(unsigned)plo,(unsigned)phi); return 1; }
     donor_guard.lo=a->lo; donor_guard.hi=a->hi; donor_guard.mesh=a->first_mesh; donor_guard.idx=a->first_idx;
+    donor_guard.id=a->id; donor_guard.meshes=a->meshes;
+    for (unsigned i=0;i<6;i++) { donor_guard.rec[i]=a->rec[i]; donor_guard.idx_lod[i]=a->idx[i]; }
     donor_guard.effective=state->model_effective+(uint64_t)(DONOR_GROUP/64)*8; donor_guard.bit=DONOR_GROUP%64;
     donor_guard.prot_lo=plo; donor_guard.prot_hi=phi;
     uint64_t w=0; if (rd(pid,donor_guard.effective,&w,8)) return 1;
@@ -81,9 +84,23 @@ __attribute__((unused)) static int donor_guard_ok(pid_t pid) {
     else if (plo!=donor_guard.prot_lo || phi!=donor_guard.prot_hi) why=5;
     if (why) {
         donor_guard.lost=1;
+        donor_guard.why=(unsigned)why;
         printf("DONOR guard: arena no longer ours (reason %d: hidden=%u idx %#lx/%#lx prot %#x/%#x was %#x/%#x); all writes into it stopped\n",why,hidden,
             (unsigned long)idx,(unsigned long)donor_guard.idx,(unsigned)plo,(unsigned)phi,(unsigned)donor_guard.prot_lo,(unsigned)donor_guard.prot_hi);
         fflush(stdout); return 0;
+    }
+    return 1;
+}
+__attribute__((unused)) static unsigned donor_guard_reason(void) {
+    return donor_guard.armed && donor_guard.lost ? donor_guard.why : 0;
+}
+/* All six donor LOD records replaced by our garment must still describe the
+ * same index stream inside the armed arena. */
+__attribute__((unused)) static int donor_guard_records_live(pid_t pid) {
+    if (!donor_guard.armed || donor_guard.lost) return 0;
+    for (unsigned i=0;i<6;i++) {
+        uint64_t idx=0;
+        if (!donor_guard.rec[i] || rd(pid,donor_guard.rec[i]+0x58,&idx,8) || idx!=donor_guard.idx_lod[i]) return 0;
     }
     return 1;
 }
