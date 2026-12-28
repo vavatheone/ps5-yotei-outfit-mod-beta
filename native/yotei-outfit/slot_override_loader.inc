@@ -31,6 +31,9 @@ struct slot_variant { const char *name; uint8_t streams; uint8_t tile1; struct s
 #ifndef OUTFIT_COMBO_POOL
 #define OUTFIT_COMBO_POOL 0
 #endif
+#ifndef OUTFIT_COMBO_SPLIT
+#define OUTFIT_COMBO_SPLIT 0
+#endif
 #if OUTFIT_SLOT_COMBO && !defined(OUTFIT_SLOT_VARIANTS)
 /* Red top + Chic Black and White skirt: streams/textures/alpha come from the
  * combo blobs (written in slot_prepare), so the variant leaves streams alone. */
@@ -157,11 +160,25 @@ static int slot_combo_part(pid_t pid,uint64_t address,const uint8_t *data,size_t
 #define SLOT_POOL_STREAMS_MAX UINT64_C(0x48000)
 #define SLOT_POOL_PHYS_OFFSET UINT64_C(0x5b1000)
 #define SLOT_POOL_PHYS_STRIDE UINT64_C(0xc800)
+/* Split layout (OUTFIT_COMBO_SPLIT): static streams live in the private pool
+ * (positions at 0x41a000, all remaining attributes at 0x500000); only the
+ * physics ring stays in the donor arena. This outfit has no body-jiggle buffers. */
+#define SLOT_SPLIT_POS_OFFSET UINT64_C(0x41a000)
+#define SLOT_SPLIT_POS_BYTES UINT64_C(0x33700)
+#define SLOT_SPLIT_POS_MAX UINT64_C(0x36000)
+#define SLOT_SPLIT_REST_OFFSET UINT64_C(0x500000)
+#define SLOT_SPLIT_REST_MAX (UINT64_C(0x600000)-SLOT_SPLIT_REST_OFFSET)
+_Static_assert(SLOT_SPLIT_POS_OFFSET>=UINT64_C(0x41a000),"split positions follow upload metadata");
+_Static_assert(SLOT_SPLIT_POS_OFFSET+SLOT_SPLIT_POS_BYTES<=UINT64_C(0x450000),"split positions precede alpha");
+_Static_assert(SLOT_SPLIT_POS_BYTES<=SLOT_SPLIT_POS_MAX,"split positions fit their pool region");
+_Static_assert(SLOT_SPLIT_REST_OFFSET+SLOT_SPLIT_REST_MAX<=UINT64_C(0x600000),"split attributes precede material fixture");
 static uint64_t slot_streams_address(uint64_t pool_address) {
+    if (OUTFIT_COMBO_SPLIT) return pool_address+SLOT_SPLIT_POS_OFFSET;
     return OUTFIT_COMBO_EXTRA ? mesh_private_extra_base : pool_address+SLOT_COMBO_STREAMS_OFFSET;
 }
 __attribute__((unused)) static int slot_combo_streams_early(pid_t pid) {
     const size_t streams=(size_t)(slot_combo_streams_end-slot_combo_streams_start);
+    if (OUTFIT_COMBO_SPLIT) return 0;
     if (!OUTFIT_COMBO_EXTRA || !mesh_private_extra_base || !streams || streams>SLOT_EXTRA_STREAMS_MAX || !donor_guard_ok(pid)) return 1;
     return slot_combo_part(pid,mesh_private_extra_base,slot_combo_streams_start,streams,"streams (early, donor arena)");
 }
@@ -170,15 +187,21 @@ static int slot_combo_write(pid_t pid,uint64_t pool_address) {
     if (OUTFIT_COMBO_EXTRA && (!mesh_private_extra_base || mesh_private_extra_bytes<SLOT_EXTRA_PHYS+6*SLOT_EXTRA_PHYS_STRIDE)) {
         puts("SLOT combo: second block missing");return 1; }
     const uint64_t stream_limit=OUTFIT_COMBO_EXTRA?SLOT_EXTRA_STREAMS_MAX:OUTFIT_COMBO_POOL?SLOT_POOL_STREAMS_MAX:0x100000;
-    if (!streams || streams>stream_limit || (streams&4095) ||
+    const int split_bad=OUTFIT_COMBO_SPLIT && (streams<=SLOT_SPLIT_POS_BYTES || streams-SLOT_SPLIT_POS_BYTES>SLOT_SPLIT_REST_MAX);
+    if (!streams || split_bad || (!OUTFIT_COMBO_SPLIT && streams>stream_limit) || (streams&4095) ||
         (uint64_t)(slot_combo_textures_end-slot_combo_textures_start)!=SLOT_COMBO_TEXTURES_BYTES ||
         (uint64_t)(slot_combo_alpha_end-slot_combo_alpha_start)!=PRIVATE_ALPHA_BYTES) { puts("SLOT combo blob sizes refused");return 1; }
     if (OUTFIT_COMBO_EXTRA && !donor_guard_ok(pid)) return 1;
+    if (OUTFIT_COMBO_SPLIT)
+        return slot_combo_part(pid,pool_address+SLOT_SPLIT_POS_OFFSET,slot_combo_streams_start,SLOT_SPLIT_POS_BYTES,"streams positions (private pool)") ||
+               slot_combo_part(pid,pool_address+SLOT_SPLIT_REST_OFFSET,slot_combo_streams_start+SLOT_SPLIT_POS_BYTES,streams-SLOT_SPLIT_POS_BYTES,"streams attributes (private pool)") ||
+               slot_combo_part(pid,pool_address+SLOT_COMBO_TEXTURES_OFFSET,slot_combo_textures_start,SLOT_COMBO_TEXTURES_BYTES,"atlas textures") ||
+               slot_combo_part(pid,pool_address+PRIVATE_ALPHA_OFFSET,slot_combo_alpha_start,PRIVATE_ALPHA_BYTES,"atlas alpha");
     return slot_combo_part(pid,slot_streams_address(pool_address),slot_combo_streams_start,streams,"streams") ||
            slot_combo_part(pid,pool_address+SLOT_COMBO_TEXTURES_OFFSET,slot_combo_textures_start,SLOT_COMBO_TEXTURES_BYTES,"atlas textures") ||
            slot_combo_part(pid,pool_address+PRIVATE_ALPHA_OFFSET,slot_combo_alpha_start,PRIVATE_ALPHA_BYTES,"atlas alpha");
 }
-#if OUTFIT_COMBO_EXTRA
+#if OUTFIT_COMBO_EXTRA && !OUTFIT_COMBO_SPLIT
 static int slot_combo_streams_intact(pid_t pid) {
     const size_t size=(size_t)(slot_combo_streams_end-slot_combo_streams_start);
     if (!mesh_private_extra_base || !size) return 0;
@@ -222,10 +245,10 @@ static uint64_t slot_phys_buffer(unsigned k) {
     return k<3 ? SLOT_PHYS_BUFFERS_OFFSET+(uint64_t)k*SLOT_PHYS_BUFFER_STRIDE : UINT64_C(0x575000)+(uint64_t)(k-3)*SLOT_PHYS_BUFFER_STRIDE;
 }
 static uint64_t slot_phys_stride(void) {
-    return OUTFIT_COMBO_EXTRA ? SLOT_EXTRA_PHYS_STRIDE : OUTFIT_COMBO_POOL ? SLOT_POOL_PHYS_STRIDE : SLOT_PHYS_BUFFER_STRIDE;
+    return (OUTFIT_COMBO_EXTRA || OUTFIT_COMBO_SPLIT) ? SLOT_EXTRA_PHYS_STRIDE : OUTFIT_COMBO_POOL ? SLOT_POOL_PHYS_STRIDE : SLOT_PHYS_BUFFER_STRIDE;
 }
 static uint64_t slot_phys_address(uint64_t pool_address,unsigned k) {
-    if (OUTFIT_COMBO_EXTRA) return mesh_private_extra_base+SLOT_EXTRA_PHYS+(uint64_t)k*SLOT_EXTRA_PHYS_STRIDE;
+    if (OUTFIT_COMBO_EXTRA || OUTFIT_COMBO_SPLIT) return mesh_private_extra_base+SLOT_EXTRA_PHYS+(uint64_t)k*SLOT_EXTRA_PHYS_STRIDE;
     if (OUTFIT_COMBO_POOL) return pool_address+SLOT_POOL_PHYS_OFFSET+(uint64_t)k*SLOT_POOL_PHYS_STRIDE;
     return pool_address+slot_phys_buffer(k);
 }
@@ -381,9 +404,12 @@ static int slot_phys_tick(pid_t pid,uint64_t pool_address,uint64_t hero,float dt
     }
     if (OUTFIT_COMBO_EXTRA && !donor_guard_ok(pid)) return 1;
     if (!slot_phys.flip) return slot_wr(pid,slot_streams_address(pool_address),slot_phys.stream,slot_phys.stream_bytes);
-    /* Triple buffering: fill a buffer no in-flight frame uses, then flip. */
+    /* Triple buffering: fill a buffer no in-flight frame uses, then flip.
+     * Split-pool outfits rewrite the whole stream every tick: only the ring
+     * buffers are borrowed from the game, so any in-place native re-stream is
+     * repaired before the next draw instead of leaving stale static vertices. */
     const uint64_t buffer=slot_phys_address(pool_address,slot_phys.next);
-    if (!slot_phys.filled[slot_phys.next]) {
+    if (OUTFIT_COMBO_SPLIT || !slot_phys.filled[slot_phys.next]) {
         if (slot_wr(pid,buffer,slot_phys.stream,slot_phys.stream_bytes)) return 1;
         slot_phys.filled[slot_phys.next]=1;
     } else {

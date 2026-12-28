@@ -146,7 +146,11 @@ __attribute__((unused)) static int actor_binding_lost(pid_t pid,const struct act
         const uint64_t entry=s->entries+(uint64_t)saved[i].index*32,definition_word=saved[i].words[0];
         uint64_t current_definition=0,current_shader=0;
         if (rd(pid,entry,&current_definition,8) || rd(pid,entry+8,&current_shader,8) ||
-            current_definition!=definition_word || current_shader!=s->private_shader) return 1;
+            current_shader!=s->private_shader) return 1;
+        /* Entries 4282..4287 are the six garment LOD slots; geometry_swap
+         * replaces their mesh-record pointer (word0) on purpose. Their exact
+         * value is checked against the active journal by the equip loop. */
+        if (!(saved[i].index>=4282 && saved[i].index<4288) && current_definition!=definition_word) return 1;
         if (s->direct_cache) {
             uint16_t handle=0;
             if (rd(pid,cache+(uint64_t)(saved[i].index/4)*64+0x30+(saved[i].index%4)*2,&handle,2) || handle!=(uint16_t)private_handle) return 1;

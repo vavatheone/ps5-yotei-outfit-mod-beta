@@ -3,7 +3,9 @@
 #include "mesh_private_packet.h"
 #if OUTFIT_COMBO_EXTRA
 static int slot_combo_streams_early(pid_t pid);
+#if !OUTFIT_COMBO_SPLIT
 static int slot_combo_streams_intact(pid_t pid);
+#endif
 #endif
 extern const uint8_t mesh_cpu_blob_start[],mesh_cpu_blob_end[];
 #if OUTFIT_MESH_REGISTER_TEST
@@ -333,7 +335,9 @@ static int mesh_geometry_fixture_test(pid_t pid,uint64_t base,const struct resou
         if (!donor_guard_ok(pid)) {
             printf("EQUIP donor arena lost (reason %u); re-applying\n",(unsigned)donor_guard_reason());fflush(stdout);break; }
         if (++watchdog_ticks%10==0) {
+#if !OUTFIT_COMBO_SPLIT
             if (!slot_combo_streams_intact(pid)) { puts("EQUIP donor arena stream bytes were overwritten; re-applying");fflush(stdout);break; }
+#endif
             if (!donor_guard_records_live(pid)) { puts("EQUIP donor arena mesh records moved; re-applying");fflush(stdout);break; }
         }
 #endif

@@ -152,7 +152,7 @@ static void *mgr_child_reader(void *opaque) {
             line[used] = 0; used = 0;
             if (!line[0]) continue;
             if (!strncmp(line, "EQUIP ", 6) && strstr(line, " active;")) mgr_child.equipped = 1;
-            else if (!strncmp(line, "EQUIP ", 6) && mgr_child.kind == MGR_CHILD_EQUIP)
+            else if (!strncmp(line, "EQUIP ", 6) && mgr_child.kind != MGR_CHILD_DETACH)
                 snprintf(mgr_child.last, sizeof(mgr_child.last), "%s", line);
             if (strstr(line, "incomplete") || strstr(line, "refused") || strstr(line, "unavailable")) {
                 mgr_child.failed = 1; snprintf(mgr_child.last, sizeof(mgr_child.last), "%s", line); }

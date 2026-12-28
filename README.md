@@ -21,12 +21,13 @@ Nothing is installed permanently. Everything lives in game memory and is undone 
 
 `red-aion2` and `ada-lunar-qipao` keep their vertex streams, textures, physics ring buffers and (where enabled) body-jiggle buffers in the owned 8 MB native-pool mapping. The qipao uses `OUTFIT_COMBO_POOL=1`: streams at pool offset `0x500000` and the six physics ring buffers in the free tail `0x5b1000..0x600000`. Neither outfit depends on game-streamed memory.
 
-`ada-re4-hd` is too large for the 8 MB pool, so its vertex streams and physics buffers live in the spa clothing group's streamed geometry block (model group 321, about 3.8 MB of the game's own memory):
+`ada-re4-hd` is too large for all of its data to fit the 8 MB pool. Its static vertex streams live in two private-pool regions (`OUTFIT_COMBO_SPLIT=1`: positions at `0x41a000`, the other attributes at `0x500000`), and only its physics ring buffers live in the spa clothing group's streamed geometry block (model group 321, about 3.8 MB of the game's own memory):
 
 - The game loads that block while the group is shown (`show=321` in `outfit.txt`) and unloads it on its own when the spa look ends.
 - The draw filter excludes every native draw from that block while an outfit is worn.
 - A guard stops all writes into the block if the group is hidden, its records move, or its pages change.
-- Code: `native/yotei-outfit/donor_arena.inc` and `OUTFIT_COMBO_EXTRA=1`.
+- Every physics tick rewrites the whole ring buffer before pointing the six LOD records at it, so an in-place native re-stream is repaired before the next draw.
+- Code: `native/yotei-outfit/donor_arena.inc`, `OUTFIT_COMBO_EXTRA=1` and `OUTFIT_COMBO_SPLIT=1`.
 
 ### Reliability watchdog
 
@@ -35,7 +36,7 @@ The equip program checks every ~100 ms that the garment is still published:
 - group 321 is still shown (the group is toggled back on, or the manager re-applies),
 - the six mesh slots still point at the imported records,
 - the actor shader bindings and renderer material cache still use the private material,
-- for `ada-re4-hd`, the borrowed arena is still mapped/owned, all six donor LOD records still match, and the stream bytes are still intact (a periodic content check detects in-place re-streaming).
+- for `ada-re4-hd`, the borrowed arena is still mapped/owned and all six donor LOD records still match (its static streams are private, and the physics ring is rewritten in full every tick).
 
 If a check fails, the equip program restores what it safely can, exits, and the manager starts a fresh replay (with a short cooldown if removals keep happening).
 
@@ -76,7 +77,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 | outfit | command |
 |---|---|
-| Ada RE4 | `.venv/bin/python native/tools/prepare_outfit_re4.py assets/ada/re4/source/scene.gltf --out assets/ada/re4/out --extra --budget 10500,3200,9000 --acc-budget 1800,1400,900,1200 --hem-skirt --hem-swing 0.8 --bust-scale 0.72` |
+| Ada RE4 | `.venv/bin/python native/tools/prepare_outfit_re4.py assets/ada/re4/source/scene.gltf --out assets/ada/re4/out --pool-split --budget 10500,3200,9000 --acc-budget 1800,1400,900,1200 --hem-skirt --hem-swing 0.8 --bust-scale 0.72` |
 | Lunar Qipao | `.venv/bin/python native/tools/prepare_outfit_dress.py assets/ada/lunar-qipao/source/scene.gltf --out assets/ada/lunar-qipao/out --pool --target-verts 20000 --darken 0.68,0.0,0.96,0.40 --seam-strip 0.335,0.0,0.40,0.90 --body-parts assets/aion2/star-of-the-stage-female/atsu-fit-chest2/atsu-body-parts.npz` |
 | AION2 Red | `.venv/bin/python native/tools/prepare_outfit_combo.py` |
 

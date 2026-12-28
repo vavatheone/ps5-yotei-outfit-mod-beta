@@ -185,6 +185,7 @@ def main():
     ap.add_argument("--hem-swing", type=float, default=0.0, help="sweater hem spring weight at the hem (0 = off)")
     ap.add_argument("--hem-top", type=float, default=95.0, help="height where the hem swing starts")
     ap.add_argument("--extra", action="store_true", help="large outfit: streams/physics in the second memory block (build with OUTFIT_COMBO_EXTRA=1)")
+    ap.add_argument("--pool-split", action="store_true", help="large outfit: streams in the private pool (positions 0x41a000, attributes 0x500000), physics ring in the donor arena (build with OUTFIT_COMBO_EXTRA=1 OUTFIT_COMBO_SPLIT=1)")
     ap.add_argument("--base-offset", type=float, default=1.2, help="smoothed sweater surface gap above the body (cm)")
     ap.add_argument("--skip-textures", action="store_true")
     ap.add_argument("--preview-only", action="store_true")
@@ -629,14 +630,24 @@ def main():
     np.savez_compressed(a.out/"dress-fit.npz", positions=positions.astype(np.float32), triangles=faces.astype(np.int32), uv=uv.astype(np.float32), top_count=top_count)
     print(f"outfit: {len(positions)} verts {len(faces)} tris")
     if a.preview_only: return
-    vbudget, sbudget = (28672, 0x180000) if a.extra else (D.VERTEX_BUDGET, D.STREAM_BUDGET)
-    if a.extra: combo.STREAM_BASE, combo.STREAM_LIMIT = 0x40000000, 0x40000000+0x180000
+    vbudget, sbudget = (28672, 0x180000) if (a.extra or a.pool_split) else (D.VERTEX_BUDGET, D.STREAM_BUDGET)
+    if a.pool_split:
+        combo.STREAM_BASE, combo.STREAM_LIMIT = 0, 0x180000      # offsets relative to combo-streams.bin
+    elif a.extra:
+        combo.STREAM_BASE, combo.STREAM_LIMIT = 0x40000000, 0x40000000+0x180000
     if len(positions) > vbudget: raise ValueError(f"{len(positions)} vertices > {vbudget}")
     lo, hi = positions.min(0)-a.bounds_margin, positions.max(0)+a.bounds_margin
     offset = (lo+hi)/2; scale = float(((hi-lo)/2).max()+0.05)
     streams = combo.encode(positions, normals, uv, faces, joints, weights, offset, scale)
     blob, offs_ = combo.layout(streams)
     if len(blob) > sbudget: raise ValueError(f"streams {len(blob):#x} too big")
+    if a.pool_split:
+        split_pos, pos_base, rest_base = 0x33700, 0x41a000, 0x500000
+        if offs_.get("positions") != 0 or offs_.get("normal-tangent") != split_pos:
+            raise ValueError(f"unexpected stream block layout {offs_}")
+        if split_pos > 0x36000 or len(blob) <= split_pos or len(blob)-split_pos > 0x100000:
+            raise ValueError("split streams exceed the private pool regions")
+        offs_ = {name: (pos_base+off if name == "positions" else rest_base+off-split_pos) for name, off in offs_.items()}
     (a.out/"combo-streams.bin").write_bytes(blob)
     pk = combo.packet((a.fit/"native-private-mesh.bin").read_bytes(), offs_, len(positions), len(faces)*3, offset, scale, lo, hi)
     (a.out/"native-private-mesh-combo.bin").write_bytes(pk)
