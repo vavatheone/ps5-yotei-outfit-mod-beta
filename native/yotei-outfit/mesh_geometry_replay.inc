@@ -122,8 +122,12 @@ static int mesh_geometry_replay_main(pid_t pid,uint64_t base) {
         const int r_ph=!r_sh && rd(pid,pool.address+MATERIAL_FIXTURE_OFFSET+0x88,&private_handle,2);
         const int r_slots=!r_ph && rd(pid,pool.root+0x120,&slots,4);
         const int r_table=!r_slots && rd(pid,pool.root+0x118,&table,8);
-        const int r_slot=!r_table && private_handle<slots && rd(pid,table+(uint64_t)private_handle*16,slot,sizeof(slot));
-        const int slot_ok=r_slot && slot[0]==pool.address+MATERIAL_FIXTURE_OFFSET+0x300 && slot[1]==9;
+        int r_slot=0;
+        if (!r_table) {
+            if (private_handle>=slots) r_slot=1;
+            else r_slot=rd(pid,table+(uint64_t)private_handle*16,slot,sizeof(slot));
+        }
+        const int slot_ok=!r_slot && slot[0]==pool.address+MATERIAL_FIXTURE_OFFSET+0x300 && slot[1]==9;
         /* A respawn/scene reload can rebuild the hero's source material object
          * while keeping the same FX. The owned private shader was cloned from
          * the previous source object and remains valid against that FX, so an
@@ -139,7 +143,7 @@ static int mesh_geometry_replay_main(pid_t pid,uint64_t base) {
                     gpu_pool_q(shader_header,0x28)!=pool.material.source_fx) shader_ok=0;
             }
         }
-        if (r_meshes || r_source_mesh || r_shader || r_fx || r_pfx || r_sh || r_ph || r_slots || r_table || !r_slot || !slot_ok ||
+        if (r_meshes || r_source_mesh || r_shader || r_fx || r_pfx || r_sh || r_ph || r_slots || r_table || r_slot || !slot_ok ||
             !shader_ok || fx!=pool.material.source_fx || private_fx!=fx ||
             source_handle==0xffff || source_handle==pool.material.handle || private_handle!=pool.material.handle) {
             printf("GEOMETRY replay retarget detail: rd meshes=%d source_mesh=%d shader=%d fx=%d pfx=%d sh=%d ph=%d slots=%d table=%d slot=%d slot_ok=%d shader_ok=%d; "
