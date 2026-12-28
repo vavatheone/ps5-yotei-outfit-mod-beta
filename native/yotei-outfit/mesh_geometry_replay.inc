@@ -124,23 +124,44 @@ static int mesh_geometry_replay_main(pid_t pid,uint64_t base) {
         const int r_table=!r_slots && rd(pid,pool.root+0x118,&table,8);
         const int r_slot=!r_table && private_handle<slots && rd(pid,table+(uint64_t)private_handle*16,slot,sizeof(slot));
         const int slot_ok=r_slot && slot[0]==pool.address+MATERIAL_FIXTURE_OFFSET+0x300 && slot[1]==9;
+        /* A respawn/scene reload can rebuild the hero's source material object
+         * while keeping the same FX. The owned private shader was cloned from
+         * the previous source object and remains valid against that FX, so an
+         * equivalent replacement shader can be retargeted instead of refusing
+         * forever. */
+        int shader_ok=1;
+        if (!r_meshes && !r_source_mesh && !r_shader && shader!=pool.material.source_shader) {
+            uint8_t shader_header[0xb0]; uint32_t shader_type=0;
+            if (rd(pid,shader,shader_header,sizeof(shader_header))) shader_ok=0;
+            else {
+                memcpy(&shader_type,shader_header+0x10,4);
+                if (shader_type!=0x3da || gpu_pool_q(shader_header,0x38)!=9 || gpu_pool_q(shader_header,0x78)!=9 ||
+                    gpu_pool_q(shader_header,0x28)!=pool.material.source_fx) shader_ok=0;
+            }
+        }
         if (r_meshes || r_source_mesh || r_shader || r_fx || r_pfx || r_sh || r_ph || r_slots || r_table || !r_slot || !slot_ok ||
-            shader!=pool.material.source_shader || fx!=pool.material.source_fx || private_fx!=fx ||
+            !shader_ok || fx!=pool.material.source_fx || private_fx!=fx ||
             source_handle==0xffff || source_handle==pool.material.handle || private_handle!=pool.material.handle) {
-            printf("GEOMETRY replay retarget detail: rd meshes=%d source_mesh=%d shader=%d fx=%d pfx=%d sh=%d ph=%d slots=%d table=%d slot=%d slot_ok=%d; "
+            printf("GEOMETRY replay retarget detail: rd meshes=%d source_mesh=%d shader=%d fx=%d pfx=%d sh=%d ph=%d slots=%d table=%d slot=%d slot_ok=%d shader_ok=%d; "
                    "source_mesh=%#lx shader=%#lx want_shader=%#lx fx=%#lx want_fx=%#lx private_fx=%#lx source_handle=%#x private_handle=%#x want_handle=%#x slots=%u slot0=%#lx slot1=%lu\n",
-                   r_meshes,r_source_mesh,r_shader,r_fx,r_pfx,r_sh,r_ph,r_slots,r_table,r_slot,slot_ok,
+                   r_meshes,r_source_mesh,r_shader,r_fx,r_pfx,r_sh,r_ph,r_slots,r_table,r_slot,slot_ok,shader_ok,
                    (unsigned long)source_mesh,(unsigned long)shader,(unsigned long)pool.material.source_shader,
                    (unsigned long)fx,(unsigned long)pool.material.source_fx,(unsigned long)private_fx,
                    (unsigned)source_handle,(unsigned)private_handle,(unsigned)pool.material.handle,(unsigned)slots,
                    (unsigned long)slot[0],(unsigned long)slot[1]);
             fflush(stdout);goto done;
         }
+        if (shader!=pool.material.source_shader) {
+            printf("GEOMETRY replay retargeted source material shader %#lx -> %#lx (fx %#lx shared)\n",
+                (unsigned long)pool.material.source_shader,(unsigned long)shader,(unsigned long)fx);fflush(stdout);
+            pool.material.source_shader=shader;
+        }
     }
     pool.material.hero=model.model_hero;pool.material.mesh_set=model.model_mesh;pool.material.source_mesh=source_mesh;
     pool.material.source_handle=source_handle;
     const uint64_t material_address=RESOURCE_POOL_STATE+offsetof(struct resource_pool_memory,material);
     if (wr(pid,material_address+offsetof(struct resource_material_test,hero),&pool.material.hero,24) ||
+        wr(pid,material_address+offsetof(struct resource_material_test,source_shader),&pool.material.source_shader,8) ||
         wr(pid,material_address+offsetof(struct resource_material_test,source_handle),&pool.material.source_handle,4)) {
         puts("GEOMETRY replay retarget: pool material metadata write failed");fflush(stdout);goto done;
     }
